@@ -21,15 +21,32 @@ body {
     line-height: 1.6;
 }
 
-header {
+header.hero {
+    min-height: 380px;
+    background-image: linear-gradient(
+        rgba(40, 30, 20, 0.25),
+        rgba(40, 30, 20, 0.25)
+    ), url("../images/hero.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 45px 20px 30px;
+    padding: 45px 20px;
 }
 
-header h1 {
-    color: var(--brown);
-    font-size: clamp(2rem, 7vw, 3.2rem);
+.hero h1 {
+    color: white;
+    font-size: clamp(2.5rem, 7vw, 4rem);
     margin: 0;
+}
+
+.hero p {
+    color: white;
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-top: 8px;
 }
 
 header p {

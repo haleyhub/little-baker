@@ -68,13 +68,20 @@ const substitutions = {
     }
 ],
 
-    "heavy-cream": [
-        {
-            name: "Milk and butter",
-            amount: "180 ml milk + 60 g melted butter",
-            note: "A practical substitute in some batters and sauces, but it will not whip like cream."
-        }
-    ],
+ "heavy-cream": [
+    {
+        name: "Milk and melted butter",
+        amount: "180 ml milk + 60 g melted butter",
+        suitability: "Good alternative",
+        note: "Approximate replacement for 240 ml heavy cream in some batters and sauces. It cannot be whipped like cream."
+    },
+    {
+        name: "Evaporated milk",
+        amount: "240 ml",
+        suitability: "Use with caution",
+        note: "Works in some cakes and desserts, but has a thinner consistency and a slightly different flavour."
+    }
+],
 
     sugar: [
         {

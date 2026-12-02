@@ -84,12 +84,25 @@ const substitutions = {
 ],
 
     sugar: [
-        {
-            name: "Brown sugar",
-            amount: "100 g",
-            note: "Replace white sugar by weight. Adds moisture and a caramel flavour."
-        }
-    ],
+    {
+        name: "Brown sugar",
+        amount: "100 g per 100 g white sugar",
+        suitability: "Excellent match",
+        note: "Works in many cookies, muffins and cakes. Adds moisture, a caramel flavour and a darker colour."
+    },
+    {
+        name: "Caster sugar",
+        amount: "100 g per 100 g white sugar",
+        suitability: "Excellent match",
+        note: "Works in most baking recipes. Its finer crystals dissolve more quickly."
+    },
+    {
+        name: "Coconut sugar",
+        amount: "100 g per 100 g white sugar",
+        suitability: "Good alternative",
+        note: "Adds a deeper caramel-like flavour and darker colour. Texture may differ slightly."
+    }
+],
 
     flour: [
         {

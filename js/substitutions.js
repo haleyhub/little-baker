@@ -139,46 +139,73 @@ const substitutions = {
 
     
     yogurt: [
-        {
-            name: "Sour cream",
-            amount: "100 g",
-            note: "Replace by equal weight in most cakes and muffins."
-        }
-    ],
+    {
+        name: "Sour cream",
+        amount: "100 g per 100 g yogurt",
+        suitability: "Excellent match",
+        note: "Similar acidity and thickness. Works well in cakes and muffins."
+    },
+    {
+        name: "Buttermilk",
+        amount: "100 ml per 100 g yogurt",
+        suitability: "Good alternative",
+        note: "Thinner consistency. Reduce other liquids slightly if necessary."
+    }
+],
 
-    "sour-cream": [
-        {
-            name: "Plain full-fat yogurt",
-            amount: "100 g",
-            note: "Replace by equal weight in cakes and muffins."
-        }
-    ],
+"sour-cream": [
+    {
+        name: "Plain full-fat yogurt",
+        amount: "100 g per 100 g sour cream",
+        suitability: "Excellent match",
+        note: "Works well in cakes, muffins and quick breads. Choose thick, unsweetened yogurt."
+    },
+    {
+        name: "Crème fraîche",
+        amount: "100 g per 100 g sour cream",
+        suitability: "Excellent match",
+        note: "Similar richness and consistency, with a slightly milder flavour."
+    }
+],
 
-    cornstarch: [
-        {
-            name: "Potato starch",
-            amount: "100 g",
-            note: "Replace by equal weight for many thickening uses."
-        }
-    ],
+cornstarch: [
+    {
+        name: "Potato starch",
+        amount: "100 g per 100 g cornstarch",
+        suitability: "Good alternative",
+        note: "Useful for thickening sauces and fillings. Results can vary with cooking method."
+    },
+    {
+        name: "Tapioca starch",
+        amount: "100 g per 100 g cornstarch",
+        suitability: "Good alternative",
+        note: "Creates a glossy, slightly stretchy texture. Particularly useful in fruit fillings."
+    }
+],
 
-    vanilla: [
-        {
-            name: "Vanilla bean paste",
-            amount: "1 tsp",
-            note: "Use approximately the same amount."
-        }
-    ],
+vanilla: [
+    {
+        name: "Vanilla bean paste",
+        amount: "1 tsp per 1 tsp vanilla extract",
+        suitability: "Excellent match",
+        note: "Similar flavour intensity, with visible vanilla seeds."
+    },
+    {
+        name: "Vanilla powder",
+        amount: "Use according to product instructions",
+        suitability: "Good alternative",
+        note: "Concentration varies by brand, so check the packaging."
+    }
+],
 
-    chocolate: [
-        {
-            name: "Cocoa powder and butter",
-            amount: "3 tbsp cocoa + 1 tbsp butter",
-            note: "An approximate alternative for 30 g unsweetened chocolate; adjust sugar if needed."
-        }
-    ]
-
-};
+chocolate: [
+    {
+        name: "Unsweetened cocoa powder and butter",
+        amount: "3 tbsp cocoa powder + 1 tbsp butter per 30 g unsweetened chocolate",
+        suitability: "Good alternative",
+        note: "Works in some recipes. Adjust the fat and liquid balance if needed."
+    }
+],
 // INGREDIENT SUBSTITUTION FINDER
 
 document.getElementById("find-substitute").addEventListener("click", function () {

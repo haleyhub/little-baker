@@ -38,10 +38,34 @@
             <div id="ratio-results"></div>
         </section>
         
-
         <section id="pantry-finder">
-            <h2>What Can I Bake?</h2>
-        </section>
+    <h2>What Can I Bake?</h2>
+    <p>Select the ingredients you have available.</p>
+
+    <label>
+        <input type="checkbox" id="basic-staples">
+        I have basic pantry staples (flour, sugar, salt and oil)
+    </label>
+
+    <h3>Dairy & Eggs</h3>
+    <label><input type="checkbox" value="eggs" class="pantry-item"> Eggs</label>
+    <label><input type="checkbox" value="butter" class="pantry-item"> Butter</label>
+    <label><input type="checkbox" value="milk" class="pantry-item"> Milk</label>
+
+    <h3>Fruit</h3>
+    <label><input type="checkbox" value="banana" class="pantry-item"> Bananas</label>
+    <label><input type="checkbox" value="apples" class="pantry-item"> Apples</label>
+
+    <h3>Other Ingredients</h3>
+    <label><input type="checkbox" value="chocolate" class="pantry-item"> Chocolate</label>
+    <label><input type="checkbox" value="oats" class="pantry-item"> Oats</label>
+    <label><input type="checkbox" value="yogurt" class="pantry-item"> Yogurt</label>
+
+    <button id="find-bakes">Find Something to Bake</button>
+
+    <div id="bake-suggestions"></div>
+    </section>
+   
 
         <section id="recipe-scaler">
             <h2>Recipe Scaler</h2>

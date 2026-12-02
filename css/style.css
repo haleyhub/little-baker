@@ -92,3 +92,50 @@ section h2 {
     }
 }
 
+
+/* BAKING RATIO CALCULATOR */
+
+#ratio-calculator label {
+    display: block;
+    margin-top: 16px;
+    font-weight: bold;
+}
+
+#ratio-calculator select,
+#ratio-calculator input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--text);
+    font-size: 1rem;
+}
+
+#ratio-calculator button {
+    margin-top: 20px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: var(--brown);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#ratio-results {
+    margin-top: 24px;
+    padding: 16px;
+    background: var(--cream);
+    border-radius: 10px;
+}
+
+#ratio-results h3 {
+    color: var(--brown);
+}
+
+#ratio-results li {
+    margin-bottom: 6px;
+}
+

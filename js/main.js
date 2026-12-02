@@ -8,16 +8,35 @@ const bakingRatios = {
         sugar: 100,
         butter: 100,
         eggs: 100,
-        notes: "A classic, rich butter cake."
+        notes: "Classic equal-weight butter cake."
     },
 
     poundCake: {
-        name: "Pound Cake",
+        name: "Traditional Pound Cake",
         flour: 100,
         sugar: 100,
         butter: 100,
         eggs: 100,
-        notes: "Traditional equal-weight ingredients."
+        notes: "Traditional equal-weight formula."
+    },
+
+    victoriaSponge: {
+        name: "Victoria Sponge",
+        flour: 100,
+        sugar: 100,
+        butter: 100,
+        eggs: 100,
+        notes: "A classic British sponge cake."
+    },
+
+    bananaCake: {
+        name: "Banana Cake",
+        flour: 100,
+        sugar: 75,
+        butter: 60,
+        eggs: 50,
+        banana: 100,
+        notes: "Moist banana cake. Formula is a starting point."
     }
 };
 

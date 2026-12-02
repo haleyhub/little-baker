@@ -139,3 +139,42 @@ section h2 {
     margin-bottom: 6px;
 }
 
+/* PANTRY FINDER RESULTS */
+
+#pantry-finder label {
+    display: block;
+    margin: 10px 0;
+}
+
+#pantry-finder input[type="checkbox"] {
+    margin-right: 8px;
+    accent-color: var(--brown);
+}
+
+#find-bakes {
+    margin-top: 20px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: var(--brown);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.recipe-result {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 14px;
+}
+
+.recipe-result h4 {
+    color: var(--brown);
+    margin: 0 0 8px;
+}
+
+.recipe-result p {
+    margin: 6px 0;
+}

@@ -3,17 +3,19 @@
 const substitutions = {
 
     butter: [
-        {
-            name: "Neutral cooking oil",
-            amount: "80 g",
-            note: "Use for every 100 g butter. Produces a moister, less rich bake."
-        },
-        {
-            name: "Margarine",
-            amount: "100 g",
-            note: "Use in equal weight. Choose baking margarine where possible."
-        }
-    ],
+    {
+        name: "Neutral cooking oil",
+        amount: "80 g",
+        suitability: "Good alternative",
+        note: "Use for every 100 g butter. Produces a moister, less rich bake. Best for cakes and muffins."
+    },
+    {
+        name: "Margarine",
+        amount: "100 g",
+        suitability: "Excellent match",
+        note: "Use in equal weight. Best for cakes and cookies. Choose baking margarine where possible."
+    }
+],
 
     eggs: [
         {

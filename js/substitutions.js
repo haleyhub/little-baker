@@ -1,5 +1,7 @@
 // INGREDIENT SUBSTITUTION DATABASE
 
+console.log("Substitutions file loaded");
+
 const substitutions = {
 
     butter: [

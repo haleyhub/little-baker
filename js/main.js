@@ -37,3 +37,30 @@ function calculateBakingRatio(flourWeight, ratio) {
 
     return ingredients;
 }
+
+document.getElementById("calculate-ratio").addEventListener("click", function () {
+
+    const bakeType = document.getElementById("bake-type").value;
+    const flourWeight = Number(document.getElementById("flour-weight").value);
+    const results = document.getElementById("ratio-results");
+
+    if (flourWeight <= 0 || !Number.isFinite(flourWeight)) {
+        results.textContent = "Please enter a valid flour weight.";
+        return;
+    }
+
+    const ratio = bakingRatios[bakeType];
+    const ingredients = calculateBakingRatio(flourWeight, ratio);
+
+    let output = `<h3>${ratio.name}</h3><ul>`;
+
+    for (const ingredient in ingredients) {
+        output += `<li>${ingredient}: ${ingredients[ingredient]} g</li>`;
+    }
+
+    output += `</ul><p>${ratio.notes}</p>`;
+
+    results.innerHTML = output;
+});
+
+

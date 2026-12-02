@@ -66,3 +66,26 @@ function convertToGrams(amount, ingredient, unit) {
 
     return amount * conversion[unit];
 }
+
+document.getElementById("convert-baking").addEventListener("click", function () {
+    const direction = document.getElementById("conversion-direction").value;
+    const ingredient = document.getElementById("conversion-ingredient").value;
+    const amount = Number(document.getElementById("conversion-amount").value);
+    const unit = document.getElementById("conversion-unit").value;
+    const results = document.getElementById("conversion-results");
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        results.textContent = "Please enter a valid amount.";
+        return;
+    }
+
+    let answer;
+
+    if (direction === "to-volume") {
+        answer = convertBakingWeight(amount, ingredient, unit);
+        results.textContent = `${amount} g = ${answer.toFixed(2)} ${unit}`;
+    } else {
+        answer = convertToGrams(amount, ingredient, unit);
+        results.textContent = `${amount} ${unit} = ${Math.round(answer)} g`;
+    }
+});

@@ -57,3 +57,12 @@ function convertBakingWeight(grams, ingredient, unit) {
 
     return grams / gramsPerUnit;
 }
+function convertToGrams(amount, ingredient, unit) {
+    const conversion = bakingConversions[ingredient];
+
+    if (!conversion || !conversion[unit]) {
+        return null;
+    }
+
+    return amount * conversion[unit];
+}

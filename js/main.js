@@ -61,7 +61,12 @@ document.getElementById("calculate-ratio").addEventListener("click", function ()
 
 let output = `<h3>${ratio.name}</h3><ul>`;
     for (const ingredient in ingredients) {
-        output += `<li>${ingredient}: ${ingredients[ingredient]} g</li>`;
+     
+        
+        
+const weight = Math.round(ingredients[ingredient] * 10) / 10;
+
+output += `<li>${ingredientNames[ingredient] || ingredient}: ${weight} g</li>`;
     }
 
     output += `</ul><p>${ratio.notes}</p>`;

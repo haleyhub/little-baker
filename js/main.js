@@ -22,3 +22,18 @@ const bakingRatios = {
 };
 
 console.log("The Little Baker is ready!");
+
+function calculateBakingRatio(flourWeight, ratio) {
+    const ingredients = {};
+
+    for (const ingredient in ratio) {
+        if (ingredient === "name" || ingredient === "notes") {
+            continue;
+        }
+
+        ingredients[ingredient] =
+            flourWeight * ratio[ingredient] / 100;
+    }
+
+    return ingredients;
+}

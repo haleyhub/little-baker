@@ -208,6 +208,10 @@ chocolate: [
 ],
 // INGREDIENT SUBSTITUTION FINDER
 
+document.getElementById("missing-ingredient").addEventListener("change", function () {
+    document.getElementById("substitution-results").innerHTML = "";
+});
+    
 document.getElementById("find-substitute").addEventListener("click", function () {
 
     const ingredient = document.getElementById("missing-ingredient").value;

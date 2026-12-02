@@ -18,22 +18,25 @@ const substitutions = {
 ],
 
     eggs: [
-        {
-            name: "Unsweetened applesauce",
-            amount: "60 g",
-            note: "For 1 egg. Adds moisture but provides less structure."
-        },
-        {
-            name: "Mashed banana",
-            amount: "60 g",
-            note: "For 1 egg. Adds banana flavour and moisture."
-        },
-        {
-            name: "Plain yogurt",
-            amount: "60 g",
-            note: "For 1 egg. Works best in moist cakes and muffins."
-        }
-    ],
+    {
+        name: "Unsweetened applesauce",
+        amount: "60 g per egg",
+        suitability: "Good alternative",
+        note: "Adds moisture but little structure. Best for moist cakes and muffins."
+    },
+    {
+        name: "Mashed banana",
+        amount: "60 g per egg",
+        suitability: "Good alternative",
+        note: "Adds moisture and sweetness, with a noticeable banana flavour. Best for muffins and quick breads."
+    },
+    {
+        name: "Plain yogurt",
+        amount: "60 g per egg",
+        suitability: "Use with caution",
+        note: "Adds moisture and tenderness but does not replace the structure eggs provide. Best in simple cakes and muffins."
+    }
+],
 
     milk: [
         {

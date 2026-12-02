@@ -17,9 +17,25 @@
     </div>
 </header>
     <main>
+        
         <section id="ratio-calculator">
-            <h2>Baking Ratio Calculator</h2>
+         <h2>Baking Ratio Calculator</h2>
+         <p>Choose a bake and enter your flour weight.</p>
+
+          <label for="bake-type">Choose your bake:</label>
+          <select id="bake-type">
+            <option value="basicCake">Basic Butter Cake</option>
+            <option value="poundCake">Pound Cake</option>
+           </select>
+
+           <label for="flour-weight">Flour weight (g):</label>
+           <input type="number" id="flour-weight" min="1" value="200">
+
+           <button id="calculate-ratio">Calculate</button>
+
+            <div id="ratio-results"></div>
         </section>
+        
 
         <section id="pantry-finder">
             <h2>What Can I Bake?</h2>

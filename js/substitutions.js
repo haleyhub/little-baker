@@ -238,6 +238,7 @@ document.getElementById("find-substitute").addEventListener("click", function ()
             <div class="recipe-result">
                 <h4>${option.name}</h4>
                 <p><strong>Amount:</strong> ${option.amount}</p>
+                <p><strong>Suitability:</strong> ${option.suitability}</p>
                 <p>${option.note}</p>
             </div>
         `;

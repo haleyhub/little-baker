@@ -130,10 +130,24 @@ document.getElementById("calculate-ratio").addEventListener("click", function ()
 
     let output = `<h3>${ratio.name}</h3><ul>`;
 
-    for (const ingredient in ingredients) {
-        const weight = Math.round(ingredients[ingredient] * 10) / 10;
-        output += `<li>${ingredientNames[ingredient] || ingredient}: ${weight} g</li>`;
+    
+for (const ingredient in ingredients) {
+    const amount = ingredients[ingredient];
+    let display = "";
+
+    if (ingredient === "eggs") {
+        const count = amount / 50;
+        display = `${Number(count.toFixed(2))} medium eggs (${amount} g)`;
+    } else if (["bakingPowder", "bakingSoda", "salt"].includes(ingredient)) {
+        const teaspoons = amount / 5;
+        display = `${Number(teaspoons.toFixed(2))} tsp (${amount} g)`;
+    } else {
+        display = `${Math.round(amount * 10) / 10} g`;
     }
+
+    output += `<li>${ingredientNames[ingredient] || ingredient}: ${display}</li>`;
+}
+
 
     output += `</ul><p>${ratio.notes}</p>`;
     results.innerHTML = output;

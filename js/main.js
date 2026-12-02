@@ -52,8 +52,14 @@ document.getElementById("calculate-ratio").addEventListener("click", function ()
     const ratio = bakingRatios[bakeType];
     const ingredients = calculateBakingRatio(flourWeight, ratio);
 
-    let output = `<h3>${ratio.name}</h3><ul>`;
+  const ingredientNames = {
+    flour: "Flour",
+    sugar: "Sugar",
+    butter: "Butter",
+    eggs: "Eggs"
+};
 
+let output = `<h3>${ratio.name}</h3><ul>`;
     for (const ingredient in ingredients) {
         output += `<li>${ingredient}: ${ingredients[ingredient]} g</li>`;
     }

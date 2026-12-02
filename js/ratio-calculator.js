@@ -153,7 +153,7 @@ for (const ingredient in ingredients) {
         display = `${tsp} tsp (${amount} g)`;
 
     } else {
-        display = `${Math.round(amount * 10) / 10} g`;
+        display = `${Math.round(amount)} g`;
     }
 
     output += `<li>${ingredientNames[ingredient] || ingredient}: ${display}</li>`;

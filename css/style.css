@@ -63,12 +63,33 @@ main {
 }
 
 section {
-    background: var(--white);
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 24px;
     margin-bottom: 22px;
     box-shadow: 0 3px 12px rgba(80, 55, 30, 0.04);
+}
+
+/* INDIVIDUAL TOOL COLOURS */
+
+#ratio-calculator {
+    background: #F5EDE2;
+}
+
+#pantry-finder {
+    background: #EAF1E6;
+}
+
+#recipe-scaler {
+    background: #F8E9E8;
+}
+
+#substitutions {
+    background: #E9EFF6;
+}
+
+#conversions {
+    background: #F5F0DC;
 }
 
 section h2 {

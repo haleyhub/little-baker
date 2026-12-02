@@ -215,6 +215,7 @@ document.getElementById("missing-ingredient").addEventListener("change", functio
 document.getElementById("find-substitute").addEventListener("click", function () {
 
     const ingredient = document.getElementById("missing-ingredient").value;
+    alert("Selected: " + ingredient);
     const results = document.getElementById("substitution-results");
 
     if (!ingredient) {

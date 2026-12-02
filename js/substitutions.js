@@ -39,18 +39,20 @@ const substitutions = {
 ],
 
     milk: [
-        {
-            name: "Unsweetened soy milk",
-            amount: "100 ml",
-            note: "Replace milk in equal volume."
-        },
-        {
-            name: "Water",
-            amount: "100 ml",
-            note: "Works in a pinch, but produces a less rich result."
-        }
-    ],
-
+    {
+        name: "Unsweetened soy milk",
+        amount: "100 ml per 100 ml milk",
+        suitability: "Excellent match",
+        note: "Works well in cakes, muffins and pancakes. Choose an unflavoured variety."
+    },
+    {
+        name: "Water",
+        amount: "100 ml per 100 ml milk",
+        suitability: "Use with caution",
+        note: "Works in a pinch, but the bake may be less rich and tender."
+    }
+],
+    
     buttermilk: [
         {
             name: "Milk and lemon juice",

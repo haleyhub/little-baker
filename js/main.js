@@ -75,7 +75,8 @@ document.getElementById("calculate-ratio").addEventListener("click", function ()
     flour: "Flour",
     sugar: "Sugar",
     butter: "Butter",
-    eggs: "Eggs"
+    eggs: "Eggs",
+    banana: "Mashed Banana"
 };
 
 let output = `<h3>${ratio.name}</h3><ul>`;

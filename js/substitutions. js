@@ -135,3 +135,35 @@ const substitutions = {
     ]
 
 };
+// INGREDIENT SUBSTITUTION FINDER
+
+document.getElementById("find-substitute").addEventListener("click", function () {
+
+    const ingredient = document.getElementById("missing-ingredient").value;
+    const results = document.getElementById("substitution-results");
+
+    if (!ingredient) {
+        results.textContent = "Please choose an ingredient first.";
+        return;
+    }
+
+    const options = substitutions[ingredient];
+
+    if (!options || options.length === 0) {
+        results.textContent = "No substitutions found yet.";
+        return;
+    }
+
+    results.innerHTML = "<h3>Possible Substitutes</h3>";
+
+    options.forEach(option => {
+        results.innerHTML += `
+            <div class="recipe-result">
+                <h4>${option.name}</h4>
+                <p><strong>Amount:</strong> ${option.amount}</p>
+                <p>${option.note}</p>
+            </div>
+        `;
+    });
+
+});

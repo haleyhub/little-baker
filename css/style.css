@@ -1,1 +1,77 @@
+/* THE LITTLE BAKER */
+
+:root {
+    --cream: #f8f3eb;
+    --white: #fffdf9;
+    --brown: #75583f;
+    --soft-brown: #a58a70;
+    --border: #e8ddd0;
+    --text: #514638;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--text);
+    font-family: Georgia, serif;
+    line-height: 1.6;
+}
+
+header {
+    text-align: center;
+    padding: 45px 20px 30px;
+}
+
+header h1 {
+    color: var(--brown);
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    margin: 0;
+}
+
+header p {
+    color: var(--soft-brown);
+    font-style: italic;
+    margin-top: 5px;
+}
+
+main {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    padding: 10px 16px 40px;
+}
+
+section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(80, 55, 30, 0.04);
+}
+
+section h2 {
+    color: var(--brown);
+    font-size: 1.3rem;
+    margin-top: 0;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 30px 15px 20px;
+    }
+
+    main {
+        padding: 8px 12px 30px;
+    }
+
+    section {
+        padding: 19px;
+        margin-bottom: 16px;
+    }
+}
 

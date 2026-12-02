@@ -105,29 +105,39 @@ const substitutions = {
 ],
 
     flour: [
-        {
-            name: "Cake flour",
-            amount: "100 g",
-            note: "Can replace all-purpose flour by weight in many cakes; produces a softer texture."
-        }
-    ],
+    {
+        name: "Cake flour",
+        amount: "100 g per 100 g all-purpose flour",
+        suitability: "Good alternative",
+        note: "Produces a softer, more tender crumb. Best for cakes and cupcakes."
+    },
+    {
+        name: "Bread flour",
+        amount: "100 g per 100 g all-purpose flour",
+        suitability: "Use with caution",
+        note: "Higher protein content creates more gluten and a chewier texture. Better for bread than delicate cakes."
+    }
+],
 
-    "baking-powder": [
-        {
-            name: "Baking soda and cream of tartar",
-            amount: "1/4 tsp baking soda + 1/2 tsp cream of tartar",
-            note: "Approximately replaces 1 tsp baking powder."
-        }
-    ],
+"baking-powder": [
+    {
+        name: "Baking soda and cream of tartar",
+        amount: "1/4 tsp baking soda + 1/2 tsp cream of tartar",
+        suitability: "Excellent match",
+        note: "Approximately replaces 1 tsp baking powder. Mix thoroughly with the dry ingredients."
+    }
+],
 
-    "baking-soda": [
-        {
-            name: "Baking powder",
-            amount: "3 tsp",
-            note: "Approximately replaces 1 tsp baking soda, but may affect the taste and texture."
-        }
-    ],
+"baking-soda": [
+    {
+        name: "Baking powder",
+        amount: "3 tsp per 1 tsp baking soda",
+        suitability: "Good alternative",
+        note: "Use approximately three times as much. Reduce other acidic ingredients if the recipe allows, as the result may differ."
+    }
+],
 
+    
     yogurt: [
         {
             name: "Sour cream",

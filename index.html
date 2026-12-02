@@ -119,9 +119,40 @@
     <div id="substitution-results"></div>
 </section>
 
-        <section id="conversions">
-            <h2>Baking Conversions</h2>
-        </section>
+<section id="conversions">
+    <h2>Baking Conversions</h2>
+
+    <label for="conversion-direction">Conversion:</label>
+    <select id="conversion-direction">
+        <option value="to-volume">Grams to Cups / Spoons</option>
+        <option value="to-grams">Cups / Spoons to Grams</option>
+    </select>
+
+    <label for="conversion-ingredient">Ingredient:</label>
+    <select id="conversion-ingredient">
+        <option value="flour">Plain Flour</option>
+        <option value="sugar">Granulated Sugar</option>
+        <option value="brownSugar">Brown Sugar</option>
+        <option value="butter">Butter</option>
+        <option value="cocoa">Cocoa Powder</option>
+        <option value="milk">Milk</option>
+        <option value="oats">Rolled Oats</option>
+    </select>
+
+    <label for="conversion-amount">Amount:</label>
+    <input type="number" id="conversion-amount" min="0" step="any" placeholder="Enter amount">
+
+    <label for="conversion-unit">Unit:</label>
+    <select id="conversion-unit">
+        <option value="cup">Cups</option>
+        <option value="tablespoon">Tablespoons</option>
+        <option value="teaspoon">Teaspoons</option>
+    </select>
+
+    <button id="convert-baking">Convert</button>
+
+    <div id="conversion-results"></div>
+</section>
     </main>
 
 <script src="js/recipes.js" defer></script>

@@ -45,3 +45,15 @@ const bakingConversions = {
         teaspoon: 2
     }
 };
+
+function convertBakingWeight(grams, ingredient, unit) {
+    const conversion = bakingConversions[ingredient];
+
+    if (!conversion || !conversion[unit]) {
+        return null;
+    }
+
+    const gramsPerUnit = conversion[unit];
+
+    return grams / gramsPerUnit;
+}

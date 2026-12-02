@@ -94,4 +94,30 @@ output += `<li>${ingredientNames[ingredient] || ingredient}: ${weight} g</li>`;
     results.innerHTML = output;
 });
 
+// PANTRY FINDER MATCHING ENGINE
+
+function findMatchingRecipes(selectedIngredients) {
+
+    const available = new Set(selectedIngredients);
+
+    const matches = pantryRecipes.map(recipe => {
+
+        const missing = recipe.ingredients.filter(
+            ingredient => !available.has(ingredient)
+        );
+
+        return {
+            ...recipe,
+            missing: missing,
+            canMakeNow: missing.length === 0,
+            matchCount: recipe.ingredients.length - missing.length
+        };
+
+    });
+
+    return matches.sort((a, b) => {
+        return a.missing.length - b.missing.length;
+    });
+}
+
 

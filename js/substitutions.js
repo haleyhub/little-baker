@@ -54,12 +54,19 @@ const substitutions = {
 ],
     
     buttermilk: [
-        {
-            name: "Milk and lemon juice",
-            amount: "240 ml milk + 1 tbsp lemon juice",
-            note: "Let stand for 5–10 minutes before using."
-        }
-    ],
+    {
+        name: "Milk and lemon juice",
+        amount: "240 ml milk + 1 tbsp lemon juice",
+        suitability: "Excellent match",
+        note: "Mix and leave for 5–10 minutes. Works well in pancakes, muffins and cakes. It provides acidity, though the texture may differ slightly from cultured buttermilk."
+    },
+    {
+        name: "Milk and white vinegar",
+        amount: "240 ml milk + 1 tbsp white vinegar",
+        suitability: "Excellent match",
+        note: "Mix and leave for 5–10 minutes. A practical substitute for many recipes using buttermilk."
+    }
+],
 
     "heavy-cream": [
         {

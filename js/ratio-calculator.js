@@ -105,6 +105,10 @@ const ingredientNames = {
     chocolate: "Chocolate"
 };
 
+document.getElementById("bake-type").addEventListener("change", function () {
+    document.getElementById("ratio-results").innerHTML = "";
+});
+
 document.getElementById("calculate-ratio").addEventListener("click", function () {
     const bakeType = document.getElementById("bake-type").value;
     const flourWeight = Number(document.getElementById("flour-weight").value);

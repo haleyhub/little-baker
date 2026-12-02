@@ -62,10 +62,14 @@ const bakingRatios = {
         notes: "A versatile base for fruit or chocolate muffins."
     },
     brownies: {
-        name: "Chocolate Brownies",
-        flour: 40, sugar: 150, butter: 100,
-        eggs: 100, cocoa: 30, chocolate: 80,
-        notes: "Rich, fudgy-style brownies."
+    name: "Chocolate Brownies",
+    flour: 100,
+    sugar: 375,
+    butter: 250,
+    eggs: 250,
+    cocoa: 75,
+    chocolate: 200,
+    notes: "Rich, fudgy-style brownies."
     },
     bananaBread: {
         name: "Banana Bread",

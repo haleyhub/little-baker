@@ -64,11 +64,11 @@ const bakingRatios = {
     brownies: {
     name: "Chocolate Brownies",
     flour: 100,
-    sugar: 375,
-    butter: 250,
-    eggs: 250,
-    cocoa: 75,
-    chocolate: 200,
+    sugar: 200,
+    butter: 150,
+    eggs: 150,
+    cocoa: 25,
+    chocolate: 2,
     notes: "Rich, fudgy-style brownies."
     },
     bananaBread: {

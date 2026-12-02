@@ -1,6 +1,4 @@
 // INGREDIENT SUBSTITUTION DATABASE
-alert("Substitutions file loaded");
-console.log("Substitutions file loaded");
 
 const substitutions = {
 

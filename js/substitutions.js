@@ -206,6 +206,7 @@ chocolate: [
         note: "Works in some recipes. Adjust the fat and liquid balance if needed."
     }
 ],
+};
 // INGREDIENT SUBSTITUTION FINDER
 
 document.getElementById("missing-ingredient").addEventListener("change", function () {

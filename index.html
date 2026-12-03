@@ -123,67 +123,72 @@
 <section id="conversions">
     <h2>Baking Conversions</h2>
 
-<section id="weight-converter">
-    <h3>Weight</h3>
-</section>
+    <!-- WEIGHT -->
+    <section id="weight-converter">
+        <h3>Weight</h3>
 
-<section id="ingredient-converter">
-    <h3>Ingredient</h3>
-</section>
+        <label for="conversion-amount">Amount:</label>
+        <input type="number" id="conversion-amount" min="0" step="any" placeholder="Enter amount">
 
-<section id="temperature-converter">
-    <h3>Temperature</h3>
-</section>
+        <div id="weight-options">
+            <label for="weight-from">Convert from:</label>
+            <select id="weight-from">
+                <option value="g">Grams (g)</option>
+                <option value="oz">Ounces (oz)</option>
+                <option value="lb">Pounds (lb)</option>
+            </select>
 
-    <label for="conversion-amount">Amount:</label>
-    <input type="number" id="conversion-amount" min="0" step="any" placeholder="Enter amount">
+            <label for="weight-to">Convert to:</label>
+            <select id="weight-to">
+                <option value="oz">Ounces (oz)</option>
+                <option value="g">Grams (g)</option>
+                <option value="lb">Pounds (lb)</option>
+            </select>
+        </div>
+    </section>
 
-    <div id="ingredient-options">
-        <label for="conversion-direction">Conversion:</label>
-        <select id="conversion-direction">
-            <option value="to-volume">Grams to Cups / Spoons</option>
-            <option value="to-grams">Cups / Spoons to Grams</option>
-        </select>
+    <!-- INGREDIENT -->
+    <section id="ingredient-converter">
+        <h3>Ingredient</h3>
 
-        <label for="conversion-ingredient">Ingredient:</label>
-        <select id="conversion-ingredient">
-            <option value="flour">Plain Flour</option>
-            <option value="sugar">Granulated Sugar</option>
-            <option value="brownSugar">Brown Sugar</option>
-            <option value="butter">Butter</option>
-            <option value="cocoa">Cocoa Powder</option>
-            <option value="milk">Milk</option>
-            <option value="oats">Rolled Oats</option>
-        </select>
+        <div id="ingredient-options">
+            <label for="conversion-direction">Conversion:</label>
+            <select id="conversion-direction">
+                <option value="to-volume">Grams to Cups / Spoons</option>
+                <option value="to-grams">Cups / Spoons to Grams</option>
+            </select>
 
-        <label for="conversion-unit" id="conversion-unit-label">Convert to:</label>
-        <select id="conversion-unit">
-            <option value="cup">Cups</option>
-            <option value="tablespoon">Tablespoons</option>
-            <option value="teaspoon">Teaspoons</option>
-        </select>
-    </div>
+            <label for="conversion-ingredient">Ingredient:</label>
+            <select id="conversion-ingredient">
+                <option value="flour">Plain Flour</option>
+                <option value="sugar">Granulated Sugar</option>
+                <option value="brownSugar">Brown Sugar</option>
+                <option value="butter">Butter</option>
+                <option value="cocoa">Cocoa Powder</option>
+                <option value="milk">Milk</option>
+                <option value="oats">Rolled Oats</option>
+            </select>
 
-    <div id="weight-options" hidden>
-        <label for="weight-from">Convert from:</label>
-        <select id="weight-from">
-            <option value="g">Grams (g)</option>
-            <option value="oz">Ounces (oz)</option>
-            <option value="lb">Pounds (lb)</option>
-        </select>
+            <label for="conversion-unit" id="conversion-unit-label">Convert to:</label>
+            <select id="conversion-unit">
+                <option value="cup">Cups</option>
+                <option value="tablespoon">Tablespoons</option>
+                <option value="teaspoon">Teaspoons</option>
+            </select>
+        </div>
+    </section>
 
-        <label for="weight-to">Convert to:</label>
-        <select id="weight-to">
-            <option value="oz">Ounces (oz)</option>
-            <option value="g">Grams (g)</option>
-            <option value="lb">Pounds (lb)</option>
-        </select>
-    </div>
+    <!-- TEMPERATURE -->
+    <section id="temperature-converter">
+        <h3>Temperature</h3>
+    </section>
 
     <button id="convert-baking">Convert</button>
 
     <div id="conversion-results"></div>
 </section>
+
+
 
     </main>
 

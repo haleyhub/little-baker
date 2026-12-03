@@ -194,9 +194,27 @@
 
     <!-- TEMPERATURE -->
     <section id="temperature-converter">
-        <h3>Temperature</h3>
-    </section>
+    <h3>Temperature</h3>
 
+    <label for="temperature-amount">Temperature:</label>
+    <input type="number" id="temperature-amount" placeholder="Enter temperature">
+
+    <label for="temperature-from">Convert from:</label>
+    <select id="temperature-from">
+        <option value="C">Celsius (°C)</option>
+        <option value="F">Fahrenheit (°F)</option>
+    </select>
+
+    <label for="temperature-to">Convert to:</label>
+    <select id="temperature-to">
+        <option value="F">Fahrenheit (°F)</option>
+        <option value="C">Celsius (°C)</option>
+    </select>
+
+    <button id="convert-temperature">Convert</button>
+
+    <div id="temperature-results"></div>
+</section>
   
 </section>
 

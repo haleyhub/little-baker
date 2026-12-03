@@ -88,4 +88,12 @@ document.getElementById("convert-baking").addEventListener("click", function () 
         answer = convertToGrams(amount, ingredient, unit);
         results.textContent = `${amount} ${unit} = ${Math.round(answer)} g`;
     }
+document.getElementById("conversion-direction").addEventListener("change", function () {
+    const label = document.getElementById("conversion-unit-label");
+
+    if (this.value === "to-volume") {
+        label.textContent = "Convert to:";
+    } else {
+        label.textContent = "Convert from:";
+    }    
 });

@@ -209,3 +209,35 @@ section h2 {
     padding: 10px 18px;
 }
 
+/* RECIPE SCALER */
+
+#recipe-scaler {
+    background: #fffaf4;
+    border: 2px solid #c9a47f;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 25px 0;
+    text-align: center;
+}
+
+#recipe-scaler h2 {
+    color: #795637;
+}
+
+.recipe-upload {
+    border: 2px dashed #c9a47f;
+    border-radius: 12px;
+    padding: 25px 15px;
+    margin-top: 15px;
+    background: #ffffff;
+}
+
+.upload-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+#recipe-image {
+    max-width: 100%;
+    margin-top: 12px;
+}

@@ -30,9 +30,8 @@ function convertWeight(amount, from, to) {
     return amount * inGrams[from] / inGrams[to];
 }
 
-// Convert button
+// WEIGHT CONVERTER
 document.getElementById("convert-baking").addEventListener("click", function () {
-    const type = document.getElementById("conversion-type").value;
     const amount = Number(document.getElementById("conversion-amount").value);
     const results = document.getElementById("conversion-results");
 
@@ -41,40 +40,16 @@ document.getElementById("convert-baking").addEventListener("click", function () 
         return;
     }
 
-    let answer;
+    const from = document.getElementById("weight-from").value;
+    const to = document.getElementById("weight-to").value;
 
-    if (type === "weight") {
-        const from = document.getElementById("weight-from").value;
-        const to = document.getElementById("weight-to").value;
+    const answer = convertWeight(amount, from, to);
 
-        answer = convertWeight(amount, from, to);
-        results.textContent = `${amount} ${from} = ${answer.toFixed(2)} ${to}`;
-        return;
-    }
-
-    const direction = document.getElementById("conversion-direction").value;
-    const ingredient = document.getElementById("conversion-ingredient").value;
-    const unit = document.getElementById("conversion-unit").value;
-
-    if (direction === "to-volume") {
-        answer = convertBakingWeight(amount, ingredient, unit);
-        results.textContent = `${amount} g = ${answer.toFixed(2)} ${unit}`;
-    } else {
-        answer = convertToGrams(amount, ingredient, unit);
-        results.textContent = `${amount} ${unit} = ${Math.round(answer)} g`;
-    }
+    results.textContent = `${amount} ${from} = ${answer.toFixed(2)} ${to}`;
 });
 
-// Direction label
+// INGREDIENT CONVERTER
 document.getElementById("conversion-direction").addEventListener("change", function () {
     document.getElementById("conversion-unit-label").textContent =
         this.value === "to-volume" ? "Convert to:" : "Convert from:";
-});
-
-// Show and hide conversion options
-document.getElementById("conversion-type").addEventListener("change", function () {
-    const type = this.value;
-
-    document.getElementById("ingredient-options").hidden = type !== "ingredient";
-    document.getElementById("weight-options").hidden = type !== "weight";
 });

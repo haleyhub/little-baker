@@ -241,15 +241,3 @@ section h2 {
     max-width: 100%;
     margin-top: 12px;
 }
-/*sizing main inage
-#hero-image {
-    display: block;
-    width: 100%;
-    max-width: 850px;
-    height: 350px;
-    object-fit: cover;
-    object-position: center;
-    margin: 20px auto;
-    border-radius: 12px;
-}
-*/

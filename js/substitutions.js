@@ -31,6 +31,12 @@ const substitutions = {
         note: "Adds moisture and sweetness, with a noticeable banana flavour. Best for muffins and quick breads."
     },
     {
+        name: "Flaxseed -ground",
+        amount: "1 tbsp flaxseed + 2.5 tbsp water and let sit 5mins  per egg",
+        suitability: "Use with caution",
+        note: "Adds moisture and tenderness but does not replace the structure eggs provide. Best in simple cakes and muffins."
+    }
+    {
         name: "Plain yogurt",
         amount: "60 g per egg",
         suitability: "Use with caution",

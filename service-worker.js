@@ -1,13 +1,23 @@
 
-const CACHE_NAME = "little-baker-v5";
+const CACHE_NAME = "little-baker-v6";
+
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
+  "./manifest.json",
   "./css/style.css",
+
   "./js/recipes.js",
   "./js/main.js",
-  "./js/substitutions.js"
+  "./js/ratio-calculator.js",
+  "./js/substitutions.js",
+  "./js/conversions.js",
+  "./js/scaler.js",
+
+  "./images/hero.jpg",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {

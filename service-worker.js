@@ -7,7 +7,7 @@ const FILES_TO_CACHE = [
   "./index.html",
   "./manifest.json",
   "./css/style.css",
-
+  "./js/pantry-finder.js",
   "./js/recipes.js",
   "./js/main.js",
   "./js/ratio-calculator.js?v=3",

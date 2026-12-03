@@ -119,68 +119,66 @@
     <div id="substitution-results"></div>
 </section>
 
+
 <section id="conversions">
     <h2>Baking Conversions</h2>
+
     <label for="conversion-type">Conversion Type:</label>
-<select id="conversion-type">
-    <option value="ingredient">Ingredient Measurements</option>
-    <option value="weight">Weight</option>
-    <option value="temperature">Temperature</option>
-</select>
+    <select id="conversion-type">
+        <option value="ingredient">Ingredient Measurements</option>
+        <option value="weight">Weight</option>
+    </select>
 
     <label for="conversion-amount">Amount:</label>
     <input type="number" id="conversion-amount" min="0" step="any" placeholder="Enter amount">
-    
+
     <div id="ingredient-options">
-    <label for="conversion-direction">Conversion:</label>
-    <select id="conversion-direction">
-        <option value="to-volume">Grams to Cups / Spoons</option>
-        <option value="to-grams">Cups / Spoons to Grams</option>
-    </select>
+        <label for="conversion-direction">Conversion:</label>
+        <select id="conversion-direction">
+            <option value="to-volume">Grams to Cups / Spoons</option>
+            <option value="to-grams">Cups / Spoons to Grams</option>
+        </select>
 
-    <label for="conversion-ingredient">Ingredient:</label>
-    <select id="conversion-ingredient">
-        <option value="flour">Plain Flour</option>
-        <option value="sugar">Granulated Sugar</option>
-        <option value="brownSugar">Brown Sugar</option>
-        <option value="butter">Butter</option>
-        <option value="cocoa">Cocoa Powder</option>
-        <option value="milk">Milk</option>
-        <option value="oats">Rolled Oats</option>
-    </select>
+        <label for="conversion-ingredient">Ingredient:</label>
+        <select id="conversion-ingredient">
+            <option value="flour">Plain Flour</option>
+            <option value="sugar">Granulated Sugar</option>
+            <option value="brownSugar">Brown Sugar</option>
+            <option value="butter">Butter</option>
+            <option value="cocoa">Cocoa Powder</option>
+            <option value="milk">Milk</option>
+            <option value="oats">Rolled Oats</option>
+        </select>
 
- 
-
-  <label for="conversion-unit" id="conversion-unit-label">Convert to:</label>
-    <select id="conversion-unit">
-        <option value="cup">Cups</option>
-        <option value="tablespoon">Tablespoons</option>
-        <option value="teaspoon">Teaspoons</option>
-    </select>
-     </div>
-
-     <div id="weight-options" hidden>
+        <label for="conversion-unit" id="conversion-unit-label">Convert to:</label>
+        <select id="conversion-unit">
+            <option value="cup">Cups</option>
+            <option value="tablespoon">Tablespoons</option>
+            <option value="teaspoon">Teaspoons</option>
+        </select>
+    </div>
 
     <div id="weight-options" hidden>
-    <label for="weight-from">Convert from:</label>
-    <select id="weight-from">
-        <option value="g">Grams (g)</option>
-        <option value="oz">Ounces (oz)</option>
-        <option value="lb">Pounds (lb)</option>
-    </select>
+        <label for="weight-from">Convert from:</label>
+        <select id="weight-from">
+            <option value="g">Grams (g)</option>
+            <option value="oz">Ounces (oz)</option>
+            <option value="lb">Pounds (lb)</option>
+        </select>
 
-    <label for="weight-to">Convert to:</label>
-    <select id="weight-to">
-        <option value="oz">Ounces (oz)</option>
-        <option value="g">Grams (g)</option>
-        <option value="lb">Pounds (lb)</option>
-    </select>
+        <label for="weight-to">Convert to:</label>
+        <select id="weight-to">
+            <option value="oz">Ounces (oz)</option>
+            <option value="g">Grams (g)</option>
+            <option value="lb">Pounds (lb)</option>
+        </select>
     </div>
 
     <button id="convert-baking">Convert</button>
 
     <div id="conversion-results"></div>
 </section>
+
     </main>
 
 <script src="js/recipes.js" defer></script>

@@ -199,3 +199,64 @@ section h2 {
 .recipe-result p {
     margin: 6px 0;
 }
+/* BAKING CONVERTER CARDS */
+
+#weight-converter,
+#ingredient-converter,
+#temperature-converter {
+    background: #fffaf3;
+    border: 1px solid #eadfce;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+#weight-converter h3,
+#ingredient-converter h3,
+#temperature-converter h3 {
+    color: #805b3b;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+#weight-converter label,
+#ingredient-converter label,
+#temperature-converter label {
+    display: block;
+    margin: 12px 0 6px;
+}
+
+#weight-converter input,
+#ingredient-converter input,
+#temperature-converter input,
+#weight-converter select,
+#ingredient-converter select,
+#temperature-converter select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d8c8b5;
+    border-radius: 8px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+#weight-converter button,
+#ingredient-converter button,
+#temperature-converter button {
+    background: #a97850;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+#conversion-results,
+#ingredient-results,
+#temperature-results {
+    margin-top: 14px;
+    font-weight: bold;
+    color: #68472f;
+}

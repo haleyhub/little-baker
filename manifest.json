@@ -1,1 +1,8 @@
-
+{
+  "name": "The Little Baker",
+  "short_name": "Little Baker",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#795548"
+}

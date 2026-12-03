@@ -91,3 +91,12 @@ document.getElementById("conversion-direction").addEventListener("change", funct
         ? "Convert to:"
         : "Convert from:";
 });
+
+document.getElementById("conversion-type").addEventListener("change", function () {
+    const type = this.value;
+
+    document.getElementById("conversion-ingredient").parentElement.hidden = type !== "ingredient";
+    document.getElementById("conversion-amount").parentElement.hidden = type !== "ingredient";
+    document.getElementById("conversion-unit").parentElement.hidden = type !== "ingredient";
+    document.getElementById("weight-options").hidden = type !== "weight";
+});

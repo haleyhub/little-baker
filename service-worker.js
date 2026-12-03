@@ -10,9 +10,9 @@ const FILES_TO_CACHE = [
 
   "./js/recipes.js",
   "./js/main.js",
-  "./js/ratio-calculator.js",
-  "./js/substitutions.js",
-  "./js/conversions.js",
+  "./js/ratio-calculator.js?v=3",
+  "./js/substitutions.js?v=3",
+  "./js/conversions.js?v=2",
   "./js/scaler.js",
 
   "./images/hero.jpg",

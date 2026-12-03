@@ -53,3 +53,27 @@ document.getElementById("conversion-direction").addEventListener("change", funct
     document.getElementById("conversion-unit-label").textContent =
         this.value === "to-volume" ? "Convert to:" : "Convert from:";
 });
+// INGREDIENT CONVERTER
+document.getElementById("convert-ingredient").addEventListener("click", function () {
+    const amount = Number(document.getElementById("ingredient-amount").value);
+    const results = document.getElementById("ingredient-results");
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        results.textContent = "Please enter a valid amount.";
+        return;
+    }
+
+    const direction = document.getElementById("conversion-direction").value;
+    const ingredient = document.getElementById("conversion-ingredient").value;
+    const unit = document.getElementById("conversion-unit").value;
+
+    let answer;
+
+    if (direction === "to-volume") {
+        answer = convertBakingWeight(amount, ingredient, unit);
+        results.textContent = `${amount} g = ${answer.toFixed(2)} ${unit}`;
+    } else {
+        answer = convertToGrams(amount, ingredient, unit);
+        results.textContent = `${amount} ${unit} = ${Math.round(answer)} g`;
+    }
+});

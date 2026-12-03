@@ -52,4 +52,4 @@ const heroImages = [
 const randomImage = Math.floor(Math.random() * heroImages.length);
 
 document.getElementById("hero-image").src = heroImages[randomImage];
-*_
+*/

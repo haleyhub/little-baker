@@ -41,3 +41,11 @@ document.getElementById("find-bakes").addEventListener("click", function () {
     });
 
 });
+const heroImages = [
+    "images/scones.jpg",
+    "images/baking-kitchen.jpg"
+];
+
+const randomImage = Math.floor(Math.random() * heroImages.length);
+
+document.getElementById("hero-image").src = heroImages[randomImage];

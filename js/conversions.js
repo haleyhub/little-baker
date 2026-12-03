@@ -1,3 +1,4 @@
+
 // THE LITTLE BAKER
 // Baking Conversion Calculator
 
@@ -24,7 +25,7 @@ const bakingConversions = {
         name: "Butter",
         cup: 227,
         tablespoon: 14,
-        teaspoon: 5
+        teaspoon: 4.7
     },
     cocoa: {
         name: "Cocoa Powder",
@@ -48,25 +49,17 @@ const bakingConversions = {
 
 function convertBakingWeight(grams, ingredient, unit) {
     const conversion = bakingConversions[ingredient];
-
-    if (!conversion || !conversion[unit]) {
-        return null;
-    }
-
-    const gramsPerUnit = conversion[unit];
-
-    return grams / gramsPerUnit;
+    if (!conversion) return null;
+    return grams / conversion[unit];
 }
+
 function convertToGrams(amount, ingredient, unit) {
     const conversion = bakingConversions[ingredient];
-
-    if (!conversion || !conversion[unit]) {
-        return null;
-    }
-
+    if (!conversion) return null;
     return amount * conversion[unit];
 }
 
+// Convert button
 document.getElementById("convert-baking").addEventListener("click", function () {
     const direction = document.getElementById("conversion-direction").value;
     const ingredient = document.getElementById("conversion-ingredient").value;
@@ -88,12 +81,13 @@ document.getElementById("convert-baking").addEventListener("click", function () 
         answer = convertToGrams(amount, ingredient, unit);
         results.textContent = `${amount} ${unit} = ${Math.round(answer)} g`;
     }
+});
+
+// Direction label
 document.getElementById("conversion-direction").addEventListener("change", function () {
     const label = document.getElementById("conversion-unit-label");
 
-    if (this.value === "to-volume") {
-        label.textContent = "Convert to:";
-    } else {
-        label.textContent = "Convert from:";
-    }    
+    label.textContent = this.value === "to-volume"
+        ? "Convert to:"
+        : "Convert from:";
 });

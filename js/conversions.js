@@ -77,3 +77,28 @@ document.getElementById("convert-ingredient").addEventListener("click", function
         results.textContent = `${amount} ${unit} = ${Math.round(answer)} g`;
     }
 });
+// TEMPERATURE CONVERTER
+document.getElementById("convert-temperature").addEventListener("click", function () {
+    const amount = Number(document.getElementById("temperature-amount").value);
+    const results = document.getElementById("temperature-results");
+
+    if (document.getElementById("temperature-amount").value.trim() === "" || !Number.isFinite(amount)) {
+        results.textContent = "Please enter a valid temperature.";
+        return;
+    }
+
+    const from = document.getElementById("temperature-from").value;
+    const to = document.getElementById("temperature-to").value;
+
+    let answer;
+
+    if (from === "C" && to === "F") {
+        answer = (amount * 9 / 5) + 32;
+    } else if (from === "F" && to === "C") {
+        answer = (amount - 32) * 5 / 9;
+    } else {
+        answer = amount;
+    }
+
+    results.textContent = `${amount}°${from} = ${answer.toFixed(1)}°${to}`;
+});

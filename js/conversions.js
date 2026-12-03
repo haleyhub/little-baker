@@ -82,6 +82,18 @@ document.getElementById("convert-baking").addEventListener("click", function () 
         return;
     }
 
+    const type = document.getElementById("conversion-type").value;
+
+    if (type === "weight") {
+    const from = document.getElementById("weight-from").value;
+    const to = document.getElementById("weight-to").value;
+
+    const answer = convertWeight(amount, from, to);
+
+    results.textContent = `${amount} ${from} = ${answer.toFixed(2)} ${to}`;
+    return;
+    }
+    
     let answer;
 
     if (direction === "to-volume") {

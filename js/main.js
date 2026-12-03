@@ -42,14 +42,4 @@ document.getElementById("find-bakes").addEventListener("click", function () {
 
 });
 
-// 2 main random images
-/*
-const heroImages = [
-    "images/scones.jpg",
-    "images/baking-kitchen.jpg"
-];
 
-const randomImage = Math.floor(Math.random() * heroImages.length);
-
-document.getElementById("hero-image").src = heroImages[randomImage];
-*/

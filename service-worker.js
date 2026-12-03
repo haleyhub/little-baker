@@ -1,4 +1,4 @@
-const CACHE_NAME = "little-baker-v1";
+const CACHE_NAME = "little-baker-v2";
 
 const FILES_TO_CACHE = [
   "./",

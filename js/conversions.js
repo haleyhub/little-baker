@@ -59,6 +59,16 @@ function convertToGrams(amount, ingredient, unit) {
     return amount * conversion[unit];
 }
 
+function convertWeight(amount, from, to) {
+    const inGrams = {
+        g: 1,
+        oz: 28.3495,
+        lb: 453.592
+    };
+
+    return amount * inGrams[from] / inGrams[to];
+}
+
 // Convert button
 document.getElementById("convert-baking").addEventListener("click", function () {
     const direction = document.getElementById("conversion-direction").value;

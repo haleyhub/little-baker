@@ -92,8 +92,12 @@ document.getElementById("conversion-direction").addEventListener("change", funct
         : "Convert from:";
 });
 
-document.getElementById("conversion-type").addEventListener("change", function () {
+    document.getElementById("conversion-type").addEventListener("change", function () {
     const type = this.value;
+
+    document.getElementById("ingredient-options").hidden = type !== "ingredient";
+    document.getElementById("weight-options").hidden = type !== "weight";
+});
 
     document.getElementById("conversion-ingredient").parentElement.hidden = type !== "ingredient";
     document.getElementById("conversion-amount").parentElement.hidden = type !== "ingredient";

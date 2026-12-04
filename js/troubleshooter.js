@@ -95,3 +95,25 @@ const troubleshootingAdvice = {
         "Muffins have tunnels inside": "Usually caused by overmixing. Stir gently; a few lumps in muffin batter are perfectly fine."
     }
 };
+// DISPLAY TROUBLESHOOTING ADVICE
+
+bakeProblem.addEventListener("change", function () {
+
+    troubleshootResult.replaceChildren();
+
+    const type = bakeType.value;
+    const problem = this.value;
+
+    if (!type || !problem) return;
+
+    const advice = troubleshootingAdvice[type][problem];
+
+    const heading = document.createElement("h3");
+    heading.textContent = problem;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = advice;
+
+    troubleshootResult.appendChild(heading);
+    troubleshootResult.appendChild(paragraph);
+});

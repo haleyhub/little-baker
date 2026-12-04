@@ -372,3 +372,8 @@ section h2 {
 .recipe-folder:active {
     background: #795548;
 }
+.recipe-folder.active {
+    background: #795548;
+    border-color: #5d4037;
+    transform: translateY(-3px);
+}

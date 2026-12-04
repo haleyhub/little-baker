@@ -257,7 +257,7 @@ section h2 {
 */
 
 #install-button {
-    background-color: #795548;
+    background-color: brown;
     color: white;
     border: none;
     padding: 12px 22px;
@@ -267,5 +267,5 @@ section h2 {
 }
 
 #install-button:hover {
-    background-color: #5d4037;
+    background-color:red;
 }

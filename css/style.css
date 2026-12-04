@@ -565,3 +565,53 @@ section h2 {
     color: #654b38;
     font-size: 19px;
 }
+/* COOKBOOK TITLE STYLING */
+
+#recipe-book > h2 {
+    font-family: Georgia, serif;
+    color: #654b38;
+    font-size: 27px;
+    border-bottom: 2px solid #c6a47e;
+    padding-bottom: 12px;
+}
+
+#recipe-book > p {
+    color: #8d755e;
+    font-style: italic;
+}
+/* RECIPE ENTRY FORM */
+
+#recipe-form {
+    background: #fdf8ed;
+    border: 1px solid #d8c5a8;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+#recipe-form h3 {
+    font-family: Georgia, serif;
+    color: #795548;
+    border-bottom: 1px solid #d8c5a8;
+    padding-bottom: 10px;
+}
+
+#recipe-form label {
+    display: block;
+    color: #795548;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+#recipe-form input,
+#recipe-form textarea,
+#recipe-form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #cbb99e;
+    border-radius: 5px;
+    background: #fffdf8;
+    font: inherit;
+}

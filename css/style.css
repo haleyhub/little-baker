@@ -618,10 +618,12 @@ section h2 {
 /* BAKING TROUBLESHOOTER */
 #troubleshooter {
     background: #FCEEF1;
-    border: 1px solid #d8c5a8;
-    border-radius: 8px;
+    border: 1.5px solid #625D57;
+    border-radius: 16px;
     padding: 20px;
     margin: 25px 0;
+
+    
 }
 
 #troubleshooter h2 {

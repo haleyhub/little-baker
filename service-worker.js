@@ -16,8 +16,8 @@ const FILES_TO_CACHE = [
   "./js/scaler.js",
 
   "./images/hero.jpg",
-  "./icon-192.png",
-  "./icon-512.png"
+  "./images/icon-192.png",
+  "./images/icon-512.png"
 ];
 
 self.addEventListener("install", event => {

@@ -1,1 +1,193 @@
 
+// MY RECIPE BOOK
+// Local recipe storage using IndexedDB
+
+const DB_NAME = "LittleBakerRecipes";
+const DB_VERSION = 1;
+const STORE_NAME = "recipes";
+
+let recipeDB;
+
+// OPEN DATABASE
+const dbRequest = indexedDB.open(DB_NAME, DB_VERSION);
+
+dbRequest.onupgradeneeded = function (event) {
+    const db = event.target.result;
+
+    if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME, {
+            keyPath: "id",
+            autoIncrement: true
+        });
+    }
+};
+
+dbRequest.onsuccess = function (event) {
+    recipeDB = event.target.result;
+    displayRecipes();
+};
+
+dbRequest.onerror = function () {
+    alert("Could not open your Recipe Book.");
+};
+
+// ELEMENTS
+const addRecipeButton = document.getElementById("add-recipe");
+const recipeForm = document.getElementById("recipe-form");
+const saveRecipeButton = document.getElementById("save-recipe");
+const cancelRecipeButton = document.getElementById("cancel-recipe");
+
+// SHOW FORM
+addRecipeButton.addEventListener("click", function () {
+    recipeForm.hidden = false;
+});
+
+// CANCEL FORM
+cancelRecipeButton.addEventListener("click", function () {
+    recipeForm.hidden = true;
+});
+
+// SAVE RECIPE
+saveRecipeButton.addEventListener("click", function () {
+
+    if (!recipeDB) {
+        alert("Recipe Book is still loading. Please try again.");
+        return;
+    }
+
+    const name = document.getElementById("recipe-name").value.trim();
+
+    if (!name) {
+        alert("Please enter a recipe name.");
+        return;
+    }
+
+    const cameraPhoto = document.getElementById("recipe-camera").files[0];
+    const galleryPhoto = document.getElementById("recipe-gallery").files[0];
+    const photo = cameraPhoto || galleryPhoto;
+
+    const recipe = {
+        name: name,
+        photo: photo || null,
+        ingredients: document.getElementById("recipe-ingredients").value,
+        method: document.getElementById("recipe-method").value,
+        notes: document.getElementById("recipe-notes").value,
+        dateAdded: new Date().toISOString()
+    };
+
+    const transaction = recipeDB.transaction(STORE_NAME, "readwrite");
+    const store = transaction.objectStore(STORE_NAME);
+
+    store.add(recipe);
+
+    transaction.oncomplete = function () {
+        alert("Recipe saved!");
+        recipeForm.reset();
+        recipeForm.hidden = true;
+        displayRecipes();
+    };
+
+    transaction.onerror = function () {
+        alert("Could not save the recipe.");
+    };
+});
+
+// DISPLAY SAVED RECIPES
+function displayRecipes() {
+
+    if (!recipeDB) return;
+
+    const list = document.getElementById("recipe-list");
+    list.replaceChildren();
+
+    const transaction = recipeDB.transaction(STORE_NAME, "readonly");
+    const store = transaction.objectStore(STORE_NAME);
+
+    store.openCursor().onsuccess = function (event) {
+
+        const cursor = event.target.result;
+
+        if (!cursor) return;
+
+        const recipe = cursor.value;
+
+        const card = document.createElement("div");
+        card.className = "recipe-card";
+
+        const title = document.createElement("h3");
+        title.textContent = recipe.name;
+        card.appendChild(title);
+
+        if (recipe.photo) {
+            const image = document.createElement("img");
+            image.src = URL.createObjectURL(recipe.photo);
+            image.alt = recipe.name;
+            image.className = "recipe-thumbnail";
+            card.appendChild(image);
+        }
+
+        const viewButton = document.createElement("button");
+        viewButton.textContent = "View Recipe";
+        viewButton.addEventListener("click", function () {
+            showRecipe(recipe);
+        });
+
+        card.appendChild(viewButton);
+        list.appendChild(card);
+
+        cursor.continue();
+    };
+}
+
+// OPEN INDIVIDUAL RECIPE
+function showRecipe(recipe) {
+
+    let detail = document.getElementById("recipe-detail");
+
+    if (!detail) {
+        detail = document.createElement("div");
+        detail.id = "recipe-detail";
+        document.getElementById("recipe-book").appendChild(detail);
+    }
+
+    detail.replaceChildren();
+
+    const heading = document.createElement("h2");
+    heading.textContent = recipe.name;
+    detail.appendChild(heading);
+
+    if (recipe.photo) {
+        const image = document.createElement("img");
+        image.src = URL.createObjectURL(recipe.photo);
+        image.alt = recipe.name;
+        image.className = "recipe-detail-photo";
+        detail.appendChild(image);
+    }
+
+    function addSection(title, content) {
+        const heading = document.createElement("h3");
+        heading.textContent = title;
+
+        const paragraph = document.createElement("p");
+        paragraph.style.whiteSpace = "pre-wrap";
+        paragraph.textContent = content || "Not added yet.";
+
+        detail.appendChild(heading);
+        detail.appendChild(paragraph);
+    }
+
+    addSection("Ingredients", recipe.ingredients);
+    addSection("Method", recipe.method);
+    addSection("My Notes", recipe.notes);
+
+    const closeButton = document.createElement("button");
+    closeButton.textContent = "Back to Recipe Book";
+    closeButton.addEventListener("click", function () {
+        detail.replaceChildren();
+    });
+
+    detail.appendChild(closeButton);
+
+    detail.scrollIntoView({ behavior: "smooth" });
+}
+

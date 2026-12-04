@@ -100,10 +100,17 @@ function renderCategoryIndex() {
         folder.className = "recipe-folder";
         folder.textContent = category;
 
-        folder.addEventListener("click", function () {
-            selectedCategory = category;
-            displayRecipes();
-        });
+    folder.addEventListener("click", function () {
+    selectedCategory = category;
+
+    document.querySelectorAll(".recipe-folder").forEach(tab => {
+        tab.classList.remove("active");
+    });
+
+    folder.classList.add("active");
+
+    displayRecipes();
+    });
 
         index.appendChild(folder);
     });

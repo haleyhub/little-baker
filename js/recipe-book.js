@@ -181,6 +181,7 @@ displayRecipes();
 });
 
 // DISPLAY SAVED RECIPES
+
 function displayRecipes() {
 
     if (!recipeDB) return;
@@ -200,37 +201,50 @@ function displayRecipes() {
         const recipe = cursor.value;
 
         if (selectedCategory && recipe.category !== selectedCategory) {
-    cursor.continue();
-    return;
-}
+            cursor.continue();
+            return;
+        }
 
         const card = document.createElement("div");
         card.className = "recipe-card";
 
-        const title = document.createElement("h3");
-        title.textContent = recipe.name;
-        card.appendChild(title);
+        const content = document.createElement("div");
+        content.className = "recipe-card-content";
 
         if (recipe.photo) {
             const image = document.createElement("img");
             image.src = URL.createObjectURL(recipe.photo);
             image.alt = recipe.name;
             image.className = "recipe-thumbnail";
-            card.appendChild(image);
+            content.appendChild(image);
         }
 
+        const details = document.createElement("div");
+        details.className = "recipe-card-details";
+
+        const title = document.createElement("h3");
+        title.textContent = recipe.name;
+        details.appendChild(title);
+
+        const category = document.createElement("p");
+        category.textContent = recipe.category;
+        details.appendChild(category);
+
         const viewButton = document.createElement("button");
-        viewButton.textContent = "View Recipe";
+        viewButton.textContent = "Open Recipe";
         viewButton.addEventListener("click", function () {
             showRecipe(recipe);
         });
 
-        card.appendChild(viewButton);
+        details.appendChild(viewButton);
+        content.appendChild(details);
+        card.appendChild(content);
         list.appendChild(card);
 
         cursor.continue();
     };
 }
+
 
 // OPEN INDIVIDUAL RECIPE
 function showRecipe(recipe) {

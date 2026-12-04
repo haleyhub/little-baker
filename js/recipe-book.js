@@ -14,6 +14,10 @@ const DEFAULT_CATEGORIES = [
     "Other"
 ];
 
+let recipeCategories = JSON.parse(
+    localStorage.getItem("littleBakerCategories")
+) || [...DEFAULT_CATEGORIES];
+
 let recipeDB;
 
 // OPEN DATABASE

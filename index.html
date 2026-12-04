@@ -282,7 +282,10 @@ if ("serviceWorker" in navigator) {
 
         <label>Recipe name</label>
         <input type="text" id="recipe-name" placeholder="e.g. Grandma's Butter Cake">
-
+        
+        <label>File under</label>
+        <select id="recipe-category"></select>
+        
         <label>Take a photo</label>
         <input type="file" id="recipe-camera" accept="image/*" capture="environment">
 
@@ -303,6 +306,7 @@ if ("serviceWorker" in navigator) {
     </div>
 
    <div id="recipe-index"></div>
+   <button id="add-category">+ Add a New Section</button> 
    <div id="recipe-list"></div>
 </section>    
 </body>

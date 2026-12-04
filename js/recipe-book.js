@@ -420,3 +420,18 @@ importFile.addEventListener("change", async function () {
         alert("This is not a valid Recipe Book backup.");
     }
 });
+// REQUEST PERSISTENT LOCAL STORAGE
+
+async function requestPersistentStorage() {
+    if (navigator.storage && navigator.storage.persist) {
+        const granted = await navigator.storage.persist();
+
+        console.log(
+            granted
+                ? "Persistent storage granted."
+                : "Persistent storage not granted."
+        );
+    }
+}
+
+requestPersistentStorage();

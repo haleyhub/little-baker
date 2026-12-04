@@ -1,6 +1,6 @@
 // BAKING TROUBLESHOOTER
 //alert("Troubleshooter JavaScript loaded");
-const bakeType = document.getElementById("bake-type");
+const bakeType = document.getElementById("troubleshooter-bake-type");
 const bakeProblem = document.getElementById("bake-problem");
 const result = document.getElementById("troubleshooter-result");
 

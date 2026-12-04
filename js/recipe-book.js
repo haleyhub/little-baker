@@ -48,6 +48,43 @@ const addRecipeButton = document.getElementById("add-recipe");
 const recipeForm = document.getElementById("recipe-form");
 const saveRecipeButton = document.getElementById("save-recipe");
 const cancelRecipeButton = document.getElementById("cancel-recipe");
+const addCategoryButton = document.getElementById("add-category");
+const categorySelect = document.getElementById("recipe-category");
+
+function populateCategorySelect() {
+    categorySelect.replaceChildren();
+
+    recipeCategories.forEach(category => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        categorySelect.appendChild(option);
+    });
+}
+
+populateCategorySelect();
+addCategoryButton.addEventListener("click", function () {
+    const category = prompt("Enter a new section name:");
+
+    if (!category || !category.trim()) return;
+
+    const newCategory = category.trim();
+
+    if (recipeCategories.includes(newCategory)) {
+        alert("This section already exists.");
+        return;
+    }
+
+    recipeCategories.push(newCategory);
+
+    localStorage.setItem(
+        "littleBakerCategories",
+        JSON.stringify(recipeCategories)
+    );
+
+    populateCategorySelect();
+});
+
 
 // SHOW FORM
 addRecipeButton.addEventListener("click", function () {

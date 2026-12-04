@@ -76,6 +76,7 @@ saveRecipeButton.addEventListener("click", function () {
 
     const recipe = {
         name: name,
+        category: document.getElementById("recipe-category").value,
         photo: photo || null,
         ingredients: document.getElementById("recipe-ingredients").value,
         method: document.getElementById("recipe-method").value,

@@ -242,9 +242,18 @@ section h2 {
     margin-top: 12px;
 }
 .install-container {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    margin: 0;
+    z-index: 10;
+}
+/*
+.install-container {
     text-align: center;
     margin: 20px 0;
 }
+*/
 
 #install-button {
     background-color: #795548;

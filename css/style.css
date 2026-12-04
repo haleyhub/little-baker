@@ -615,3 +615,52 @@ section h2 {
     background: #fffdf8;
     font: inherit;
 }
+/* BAKING TROUBLESHOOTER */
+
+#troubleshooter {
+    background: #fdf8ed;
+    border: 1px solid #d8c5a8;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 25px 0;
+}
+
+#troubleshooter h2 {
+    font-family: Georgia, serif;
+    color: #654b38;
+}
+
+#troubleshooter label {
+    display: block;
+    color: #795548;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+#troubleshooter select {
+    width: 100%;
+    padding: 11px;
+    margin-top: 6px;
+    border: 1px solid #cbb99e;
+    border-radius: 5px;
+    background: #fffdf8;
+    font: inherit;
+}
+
+#troubleshooter-result {
+    background: #fffaf0;
+    border-left: 4px solid #b58b62;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 5px;
+}
+
+#troubleshooter-result h3 {
+    color: #654b38;
+    font-family: Georgia, serif;
+}
+
+#troubleshooter-result p {
+    color: #514638;
+    line-height: 1.6;
+}

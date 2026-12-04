@@ -247,3 +247,49 @@ function showRecipe(recipe) {
     detail.scrollIntoView({ behavior: "smooth" });
 }
 
+// EXPORT RECIPE BOOK
+
+document.getElementById("export-recipes").addEventListener("click", async function () {
+
+    const transaction = recipeDB.transaction(STORE_NAME, "readonly");
+    const request = transaction.objectStore(STORE_NAME).getAll();
+
+    request.onsuccess = async function () {
+
+        const recipes = await Promise.all(
+            request.result.map(async recipe => {
+
+                let photo = null;
+
+                if (recipe.photo) {
+                    photo = await new Promise(resolve => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve(reader.result);
+                        reader.readAsDataURL(recipe.photo);
+                    });
+                }
+
+                return { ...recipe, photo };
+            })
+        );
+
+        const backup = {
+            categories: recipeCategories,
+            recipes: recipes
+        };
+
+        const blob = new Blob(
+            [JSON.stringify(backup)],
+            { type: "application/json" }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "my-little-baker-recipes.json";
+        link.click();
+
+        URL.revokeObjectURL(url);
+    };
+});

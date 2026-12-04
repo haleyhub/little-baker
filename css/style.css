@@ -346,3 +346,29 @@ section h2 {
     object-fit: contain;
     border-radius: 10px;
 }
+/* VINTAGE RECIPE BINDER */
+
+#recipe-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 25px 0;
+    padding: 15px;
+    background: #e8dccb;
+    border: 1px solid #c8b69e;
+    border-radius: 8px;
+}
+
+.recipe-folder {
+    background: #b58b62;
+    color: white;
+    border: 1px solid #98704d;
+    padding: 14px 18px;
+    border-radius: 7px 7px 0 0;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.recipe-folder:active {
+    background: #795548;
+}

@@ -13,6 +13,7 @@ const FILES_TO_CACHE = [
   "./js/ratio-calculator.js?v=3",
   "./js/substitutions.js?v=3",
   "./js/conversions.js?v=2",
+  "./js/troubleshooter.js",
   "./js/scaler.js",
 
   "./images/hero.jpg",

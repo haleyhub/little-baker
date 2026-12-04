@@ -191,6 +191,11 @@ function displayRecipes() {
 
         const recipe = cursor.value;
 
+        if (selectedCategory && recipe.category !== selectedCategory) {
+    cursor.continue();
+    return;
+}
+
         const card = document.createElement("div");
         card.className = "recipe-card";
 

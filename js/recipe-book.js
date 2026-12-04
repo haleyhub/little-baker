@@ -84,7 +84,31 @@ addCategoryButton.addEventListener("click", function () {
 
     populateCategorySelect();
 });
+// RECIPE BOOK SECTION DIVIDERS
 
+let selectedCategory = null;
+
+function renderCategoryIndex() {
+
+    const index = document.getElementById("recipe-index");
+    index.replaceChildren();
+
+    recipeCategories.forEach(category => {
+
+        const folder = document.createElement("button");
+        folder.className = "recipe-folder";
+        folder.textContent = category;
+
+        folder.addEventListener("click", function () {
+            selectedCategory = category;
+            displayRecipes();
+        });
+
+        index.appendChild(folder);
+    });
+}
+
+renderCategoryIndex();
 
 // SHOW FORM
 addRecipeButton.addEventListener("click", function () {

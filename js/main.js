@@ -51,19 +51,25 @@ window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     deferredPrompt = event;
     installButton.hidden = false;
+    installButton.textContent = "Install The Little Baker";
 });
 
 installButton.addEventListener("click", async () => {
-    if (!deferredPrompt) return;
-
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-
-    deferredPrompt = null;
-    installButton.hidden = true;
+    if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installButton.hidden = true;
+    } else if (navigator.userAgent.includes("Firefox")) {
+        alert("Open the Firefox menu (⋮) and choose 'Install' or 'Add to Home screen'.");
+    }
 });
+
+if (navigator.userAgent.includes("Firefox")) {
+    installButton.hidden = false;
+    installButton.textContent = "Add to Home Screen";
+}
 
 window.addEventListener("appinstalled", () => {
     installButton.hidden = true;
 });
-

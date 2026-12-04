@@ -241,3 +241,21 @@ section h2 {
     max-width: 100%;
     margin-top: 12px;
 }
+.install-container {
+    text-align: center;
+    margin: 20px 0;
+}
+
+#install-button {
+    background-color: #795548;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#install-button:hover {
+    background-color: #5d4037;
+}

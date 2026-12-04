@@ -406,3 +406,120 @@ section h2 {
         ) center top / 20px 55px repeat-y;
     border-right: 1px solid #d4c5af;
 }
+/* RECIPE SECTION TABS */
+
+#recipe-index {
+    background: transparent;
+    border: none;
+    padding: 10px 0;
+    gap: 6px;
+}
+
+.recipe-folder {
+    background: #c6a47e;
+    color: #fffaf2;
+    border: 1px solid #a98763;
+    border-bottom: none;
+    border-radius: 9px 9px 0 0;
+    padding: 12px 15px;
+    cursor: pointer;
+}
+
+.recipe-folder.active {
+    background: #795548;
+    border-color: #795548;
+    transform: translateY(-4px);
+}
+/* RECIPE PAGES */
+
+.recipe-card {
+    background: #fffaf0;
+    border: 1px solid #dfd0b9;
+    border-radius: 8px;
+    padding: 18px;
+    margin: 15px 0;
+    box-shadow: 2px 3px 6px rgba(80, 55, 35, 0.08);
+}
+
+.recipe-card h3 {
+    color: #795548;
+}
+
+.recipe-thumbnail {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin: 10px 0;
+}
+/* INDIVIDUAL RECIPE PAGE */
+
+#recipe-detail {
+    background: #fffaf0;
+    border: 1px solid #d8c5a8;
+    border-radius: 8px;
+    padding: 22px;
+    margin-top: 25px;
+    box-shadow: 2px 4px 10px rgba(80, 55, 35, 0.12);
+}
+
+#recipe-detail h2 {
+    color: #795548;
+    border-bottom: 2px solid #d8c5a8;
+    padding-bottom: 10px;
+}
+
+#recipe-detail h3 {
+    color: #8d6e52;
+    margin-top: 22px;
+}
+
+.recipe-detail-photo {
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+/* RECIPE BOOK BACKUP BUTTONS */
+
+#recipe-backup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+#recipe-backup button {
+    background: #795548;
+    color: #fffaf2;
+    border: 1px solid #5d4037;
+    border-radius: 6px;
+    padding: 11px 16px;
+    cursor: pointer;
+}
+
+#recipe-backup button:hover {
+    background: #5d4037;
+}
+/* RECIPE BOOK MAIN BUTTONS */
+
+#recipe-book button {
+    font-family: inherit;
+}
+
+#add-recipe,
+#add-category {
+    background: #795548;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 18px;
+    margin: 8px 4px;
+    cursor: pointer;
+}
+
+#add-recipe:hover,
+#add-category:hover {
+    background: #5d4037;
+}

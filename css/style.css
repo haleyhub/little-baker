@@ -377,3 +377,32 @@ section h2 {
     border-color: #5d4037;
     transform: translateY(-3px);
 }
+
+/* RECIPE BINDER PAGE */
+
+#recipe-book {
+    position: relative;
+    margin: 30px 0;
+    padding: 30px 22px 30px 55px;
+    background: #f7f0e3;
+    border: 1px solid #cbb99e;
+    border-radius: 10px;
+    box-shadow: 3px 4px 10px rgba(80, 55, 35, 0.15);
+}
+
+#recipe-book::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 17px;
+    width: 20px;
+    background:
+        radial-gradient(
+            circle,
+            #aaa49a 0 5px,
+            #e8dfd1 6px 8px,
+            transparent 9px
+        ) center top / 20px 55px repeat-y;
+    border-right: 1px solid #d4c5af;
+}

@@ -293,3 +293,79 @@ document.getElementById("export-recipes").addEventListener("click", async functi
         URL.revokeObjectURL(url);
     };
 });
+// IMPORT RECIPE BOOK
+
+const importButton = document.getElementById("import-recipes");
+const importFile = document.getElementById("import-file");
+
+importButton.addEventListener("click", function () {
+    importFile.click();
+});
+
+importFile.addEventListener("change", async function () {
+
+    const file = importFile.files[0];
+    if (!file) return;
+
+    try {
+        const backup = JSON.parse(await file.text());
+
+        if (!Array.isArray(backup.recipes) ||
+            !Array.isArray(backup.categories)) {
+            throw new Error("Invalid backup file");
+        }
+
+        const transaction = recipeDB.transaction(
+            STORE_NAME,
+            "readwrite"
+        );
+
+        const store = transaction.objectStore(STORE_NAME);
+
+        backup.recipes.forEach(recipe => {
+
+            if (recipe.photo) {
+                const parts = recipe.photo.split(",");
+                const mime = parts[0].match(/:(.*?);/)[1];
+                const binary = atob(parts[1]);
+                const bytes = new Uint8Array(binary.length);
+
+                for (let i = 0; i < binary.length; i++) {
+                    bytes[i] = binary.charCodeAt(i);
+                }
+
+                recipe.photo = new Blob([bytes], { type: mime });
+            } else {
+                recipe.photo = null;
+            }
+
+            delete recipe.id;
+            store.add(recipe);
+        });
+
+        transaction.oncomplete = function () {
+
+            recipeCategories = [
+                ...new Set([...recipeCategories, ...backup.categories])
+            ];
+
+            localStorage.setItem(
+                "littleBakerCategories",
+                JSON.stringify(recipeCategories)
+            );
+
+            populateCategorySelect();
+            displayRecipes();
+
+            alert("Recipe Book restored successfully!");
+            importFile.value = "";
+        };
+
+        transaction.onerror = function () {
+            alert("Could not restore the backup.");
+        };
+
+    } catch (error) {
+        alert("This is not a valid Recipe Book backup.");
+    }
+});

@@ -31,6 +31,8 @@ const problems = {
 
 bakeType.addEventListener("change", function () {
 
+    alert("Cake selection detected!");
+    
     bakeProblem.innerHTML = '<option value="">Choose a problem</option>';
 
     const choices = problems[bakeType.value] || [];

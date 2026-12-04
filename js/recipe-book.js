@@ -82,9 +82,15 @@ saveRecipeButton.addEventListener("click", function () {
 
     transaction.oncomplete = function () {
         alert("Recipe saved!");
-        recipeForm.reset();
-        recipeForm.hidden = true;
-        displayRecipes();
+        document.getElementById("recipe-name").value = "";
+document.getElementById("recipe-camera").value = "";
+document.getElementById("recipe-gallery").value = "";
+document.getElementById("recipe-ingredients").value = "";
+document.getElementById("recipe-method").value = "";
+document.getElementById("recipe-notes").value = "";
+
+recipeForm.hidden = true;
+displayRecipes();
     };
 
     transaction.onerror = function () {

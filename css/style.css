@@ -523,3 +523,28 @@ section h2 {
 #add-category:hover {
     background: #5d4037;
 }
+/* COMPACT FILE TABS */
+
+#recipe-index {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    overflow-x: auto;
+    gap: 4px;
+    padding: 12px 0 0;
+    margin: 20px 0;
+    border-bottom: 2px solid #b99a78;
+}
+
+.recipe-folder {
+    flex: 0 0 auto;
+    padding: 9px 13px;
+    font-size: 14px;
+    border-radius: 8px 8px 0 0;
+    border-bottom: none;
+    white-space: nowrap;
+}
+
+.recipe-folder.active {
+    transform: translateY(-2px);
+}

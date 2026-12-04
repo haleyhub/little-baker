@@ -63,6 +63,7 @@ function populateCategorySelect() {
 }
 
 populateCategorySelect();
+renderCategoryIndex();
 addCategoryButton.addEventListener("click", function () {
     const category = prompt("Enter a new section name:");
 

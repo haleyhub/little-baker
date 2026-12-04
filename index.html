@@ -268,6 +268,42 @@ if ("serviceWorker" in navigator) {
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script> 
 <script src="js/scaler.js" defer></script>   
 <script src="js/recipe-book.js" defer></script>
+
+<!-- MY RECIPE BOOK -->
+
+<section id="recipe-book">
+    <h2>My Recipe Book</h2>
+    <p>Keep your favourite recipes in one place.</p>
+
+    <button id="add-recipe">+ Add a Recipe</button>
+
+    <div id="recipe-form" hidden>
+        <h3>New Recipe</h3>
+
+        <label>Recipe name</label>
+        <input type="text" id="recipe-name" placeholder="e.g. Grandma's Butter Cake">
+
+        <label>Take a photo</label>
+        <input type="file" id="recipe-camera" accept="image/*" capture="environment">
+
+        <label>Choose from Gallery</label>
+        <input type="file" id="recipe-gallery" accept="image/*">
+
+        <label>Ingredients</label>
+        <textarea id="recipe-ingredients" placeholder="List your ingredients"></textarea>
+
+        <label>Instructions</label>
+        <textarea id="recipe-method" placeholder="Write the method"></textarea>
+
+        <label>My Notes</label>
+        <textarea id="recipe-notes" placeholder="Optional notes"></textarea>
+
+        <button id="save-recipe">Save Recipe</button>
+        <button id="cancel-recipe">Cancel</button>
+    </div>
+
+    <div id="recipe-list"></div>
+</section>    
 </body>
 </html>
 

@@ -5,6 +5,14 @@
 const DB_NAME = "LittleBakerRecipes";
 const DB_VERSION = 1;
 const STORE_NAME = "recipes";
+const DEFAULT_CATEGORIES = [
+    "Cakes",
+    "Cookies",
+    "Breads",
+    "Pastries",
+    "Desserts",
+    "Other"
+];
 
 let recipeDB;
 

@@ -53,8 +53,12 @@ document.getElementById("convert-pan").addEventListener("click", function () {
 
     const difference = ((newArea / originalArea) - 1) * 100;
 
-    result.innerHTML =
-        "Batter quantity adjustment: " +
-        (difference >= 0 ? "+" : "") +
-        difference.toFixed(1) + "%";
+const multiplier = newArea / originalArea;
+
+result.innerHTML = `
+    <h3>Pan Conversion Result</h3>
+    <p>Batter adjustment: ${difference >= 0 ? "+" : ""}${difference.toFixed(1)}%</p>
+    <p>Batter multiplier: ×${multiplier.toFixed(2)}</p>
+    <p>${difference > 0 ? "You need more batter." : difference < 0 ? "You need less batter." : "The batter quantity stays the same."}</p>
+`;
 });

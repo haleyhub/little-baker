@@ -242,7 +242,8 @@
     <label for="original-size">Original pan size (cm)</label>
     <input type="number" id="original-width" placeholder="Width or diameter">
 
-    <input type="number" id="original-length" placeholder="Length (rectangular only)">
+    <input type="number" id="original-length" placeholder="Length (cm)" style="display:none;">
+
 
     <label for="new-pan">Replacement pan</label>
     <label for="new-pan">Replacement pan</label>
@@ -252,12 +253,10 @@
     <option value="rectangular">Rectangular</option>
     </select>
 
-<label for="new-width">Replacement pan size (cm)</label>
-<input type="number" id="new-width" placeholder="Width or diameter">
-
-<input type="number" id="new-length" placeholder="Length (rectangular only)">
-
-<button id="convert-pan">Convert Pan Size</button>
+    <label for="new-width">Replacement pan size (cm)</label>
+    <input type="number" id="new-width" placeholder="Width or diameter">
+    <input type="number" id="new-length" placeholder="Length (cm)" style="display:none;">
+    <button id="convert-pan">Convert Pan Size</button>
 
 <div id="pan-result"></div>
 </section>

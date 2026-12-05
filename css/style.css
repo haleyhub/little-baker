@@ -655,6 +655,35 @@ section h2 {
     margin-top: 20px;
     border-radius: 5px;
 }
+/* BAKING TIMES TABLE */
+
+.baking-table-wrapper {
+    overflow-x: auto;
+}
+
+#baking-times-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+#baking-times-table th,
+#baking-times-table td {
+    border: 1px solid #625D57;
+    padding: 10px 8px;
+    text-align: center;
+}
+
+#baking-times-table th {
+    background: #FCEEF1;
+    color: #514638;
+}
+
+#baking-times-table td:first-child {
+    text-align: left;
+    font-weight: bold;
+}
 
 #troubleshooter-result h3 {
     color: #654b38;

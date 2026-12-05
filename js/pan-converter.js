@@ -1,3 +1,18 @@
+function togglePanLength() {
+
+    const originalType = document.getElementById("original-pan").value;
+    const newType = document.getElementById("new-pan").value;
+
+    document.getElementById("original-length").style.display =
+        originalType === "rectangular" ? "block" : "none";
+
+    document.getElementById("new-length").style.display =
+        newType === "rectangular" ? "block" : "none";
+}
+
+document.getElementById("original-pan").addEventListener("change", togglePanLength);
+document.getElementById("new-pan").addEventListener("change", togglePanLength);
+
 document.getElementById("convert-pan").addEventListener("click", function () {
 
     const originalType = document.getElementById("original-pan").value;

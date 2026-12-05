@@ -228,6 +228,38 @@
   
 </section>
 
+<section id="pan-converter">
+    <h2>Baking Pan Converter</h2>
+    <p>Find an equivalent baking pan size.</p>
+
+    <label for="original-pan">Original pan</label>
+    <select id="original-pan">
+    <option value="round">Round</option>
+    <option value="square">Square</option>
+    <option value="rectangular">Rectangular</option>
+    </select>
+
+    <label for="original-size">Original pan size (cm)</label>
+    <input type="number" id="original-width" placeholder="Width or diameter">
+
+    <input type="number" id="original-length" placeholder="Length (rectangular only)">
+
+    <label for="new-pan">Replacement pan</label>
+    <select id="new-pan">
+        <label for="new-width">Replacement pan size (cm)</label>
+        <input type="number" id="new-width" placeholder="Width or diameter">
+
+        <input type="number" id="new-length" placeholder="Length (rectangular only)">
+
+        <button id="convert-pan">Convert Pan Size</button>
+
+    <div id="pan-result"></div>
+    <option value="round">Round</option>
+    <option value="square">Square</option>
+    <option value="rectangular">Rectangular</option>
+    </select>
+</section>
+        
 <!-- BAKING TROUBLESHOOTER -->
 
 <section id="troubleshooter">

@@ -62,6 +62,9 @@ function populateCategorySelect() {
     });
 }
 
+categorySelect.addEventListener("change", function () {
+    recipeList.replaceChildren();
+});
 populateCategorySelect();
 renderCategoryIndex();
 addCategoryButton.addEventListener("click", function () {

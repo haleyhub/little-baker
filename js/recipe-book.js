@@ -19,6 +19,8 @@ let recipeCategories = JSON.parse(
 ) || [...DEFAULT_CATEGORIES];
 
 let recipeDB;
+let editingRecipeId = null;
+let editingRecipePhoto = null;
 
 // OPEN DATABASE
 const dbRequest = indexedDB.open(DB_NAME, DB_VERSION);
@@ -153,9 +155,10 @@ saveRecipeButton.addEventListener("click", function () {
 
     const cameraPhoto = document.getElementById("recipe-camera").files[0];
     const galleryPhoto = document.getElementById("recipe-gallery").files[0];
-    const photo = cameraPhoto || galleryPhoto;
+    const photo = cameraPhoto || galleryPhoto || editingRecipePhoto;
 
     const recipe = {
+        id: editingRecipeId || undefined,
         name: name,
         category: document.getElementById("recipe-category").value,
         photo: photo || null,
@@ -168,7 +171,11 @@ saveRecipeButton.addEventListener("click", function () {
     const transaction = recipeDB.transaction(STORE_NAME, "readwrite");
     const store = transaction.objectStore(STORE_NAME);
 
+    if (editingRecipeId) {
+    store.put(recipe);
+    } else {
     store.add(recipe);
+    }
 
     transaction.oncomplete = function () {
         alert("Recipe saved!");
@@ -178,7 +185,11 @@ document.getElementById("recipe-gallery").value = "";
 document.getElementById("recipe-ingredients").value = "";
 document.getElementById("recipe-method").value = "";
 document.getElementById("recipe-notes").value = "";
+editingRecipeId = null;
+editingRecipePhoto = null;
 
+document.getElementById("cancel-edit").hidden = true;
+saveRecipeButton.textContent = "Save Recipe";
 recipeForm.hidden = true;
 displayRecipes();
     };
@@ -245,6 +256,14 @@ function displayRecipes() {
         });
 
         details.appendChild(viewButton);
+        const editButton = document.createElement("button");
+editButton.textContent = "Edit";
+
+editButton.addEventListener("click", function () {
+    editRecipe(recipe);
+});
+
+details.appendChild(editButton);
         content.appendChild(details);
         card.appendChild(content);
         list.appendChild(card);
@@ -253,7 +272,27 @@ function displayRecipes() {
     };
 }
 
+function editRecipe(recipe) {
 
+    editingRecipeId = recipe.id;
+    editingRecipePhoto = recipe.photo || null;
+
+    document.getElementById("recipe-name").value = recipe.name;
+    document.getElementById("recipe-category").value = recipe.category;
+    document.getElementById("recipe-ingredients").value = recipe.ingredients;
+    document.getElementById("recipe-method").value = recipe.method;
+    document.getElementById("recipe-notes").value = recipe.notes;
+
+    document.getElementById("recipe-camera").value = "";
+    document.getElementById("recipe-gallery").value = "";
+
+    recipeForm.hidden = false;
+
+    saveRecipeButton.textContent = "Update Recipe";
+    document.getElementById("cancel-edit").hidden = false;
+
+    recipeForm.scrollIntoView({ behavior: "smooth" });
+}
 // OPEN INDIVIDUAL RECIPE
 function showRecipe(recipe) {
 
@@ -429,6 +468,17 @@ importFile.addEventListener("change", async function () {
     }
 });
 // REQUEST PERSISTENT LOCAL STORAGE
+
+document.getElementById("cancel-edit").addEventListener("click", function () {
+    editingRecipeId = null;
+    editingRecipePhoto = null;
+
+    recipeForm.reset();
+    recipeForm.hidden = true;
+
+    saveRecipeButton.textContent = "Save Recipe";
+    this.hidden = true;
+});
 
 async function requestPersistentStorage() {
     if (navigator.storage && navigator.storage.persist) {

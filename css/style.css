@@ -694,3 +694,29 @@ section h2 {
     color: #514638;
     line-height: 1.6;
 }
+.tool-nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 10px 0 16px;
+    scrollbar-width: none;
+}
+
+.tool-nav a {
+    flex-shrink: 0;
+    text-decoration: none;
+    background: #75583f;
+    color: #fffdf9;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.tool-nav a:active {
+    background: #a58a70;
+}
+
+html {
+    scroll-behavior: smooth;
+}

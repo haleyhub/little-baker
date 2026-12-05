@@ -1,7 +1,7 @@
 
 // MY RECIPE BOOK
 // Local recipe storage using IndexedDB
-
+const recipeList = document.getElementById("recipe-list");
 const DB_NAME = "LittleBakerRecipes";
 const DB_VERSION = 1;
 const STORE_NAME = "recipes";
@@ -66,6 +66,11 @@ categorySelect.addEventListener("change", function () {
     recipeList.replaceChildren();
 });
 populateCategorySelect();
+
+categorySelect.addEventListener("change", function () {
+    recipeList.replaceChildren();
+});
+
 renderCategoryIndex();
 addCategoryButton.addEventListener("click", function () {
     const category = prompt("Enter a new section name:");

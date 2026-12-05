@@ -36,9 +36,21 @@ dbRequest.onupgradeneeded = function (event) {
     }
 };
 
-dbRequest.onsuccess = function (event) {
+/*dbRequest.onsuccess = function (event) {
     recipeDB = event.target.result;
     displayRecipes();
+};   */
+dbRequest.onsuccess = function (event) {
+    recipeDB = event.target.result;
+
+    const transaction = recipeDB.transaction(STORE_NAME, "readonly");
+    const store = transaction.objectStore(STORE_NAME);
+    const request = store.count();
+
+    request.onsuccess = function () {
+        alert("Recipes stored: " + request.result);
+        displayRecipes();
+    };
 };
 
 dbRequest.onerror = function () {

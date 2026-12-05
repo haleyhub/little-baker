@@ -59,6 +59,5 @@ result.innerHTML = `
     <h3>Pan Conversion Result</h3>
     <p>Batter adjustment: ${difference >= 0 ? "+" : ""}${difference.toFixed(1)}%</p>
     <p>Batter multiplier: ×${multiplier.toFixed(2)}</p>
-    <p>${difference > 0 ? "You need more batter." : difference < 0 ? "You need less batter." : "The batter quantity stays the same."}</p>
-`;
+need more batter." : difference < 0 ? "You need less batter." : "The batter quantity stays the same."}</p>`;
 });

@@ -264,6 +264,23 @@ editButton.addEventListener("click", function () {
 });
 
 details.appendChild(editButton);
+        const deleteButton = document.createElement("button");
+deleteButton.textContent = "Delete";
+
+deleteButton.addEventListener("click", function () {
+    if (!confirm("Delete this recipe permanently?")) return;
+
+    const transaction = recipeDB.transaction(STORE_NAME, "readwrite");
+    const store = transaction.objectStore(STORE_NAME);
+
+    store.delete(recipe.id);
+
+    transaction.oncomplete = function () {
+        displayRecipes();
+    };
+});
+
+details.appendChild(deleteButton);
         content.appendChild(details);
         card.appendChild(content);
         list.appendChild(card);

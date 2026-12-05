@@ -1,4 +1,4 @@
-
+alert("Recipe Book JS loaded");
 // MY RECIPE BOOK
 // Local recipe storage using IndexedDB
 const recipeList = document.getElementById("recipe-list");

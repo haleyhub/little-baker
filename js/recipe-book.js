@@ -109,6 +109,62 @@ addCategoryButton.addEventListener("click", function () {
 
     populateCategorySelect();
 });
+
+deleteCategoryButton.addEventListener("click", function () {
+
+    if (!selectedCategory) {
+        alert("Please select a section first.");
+        return;
+    }
+
+    if (DEFAULT_CATEGORIES.includes(selectedCategory)) {
+        alert("Default sections cannot be deleted.");
+        return;
+    }
+
+    if (!confirm("Delete '" + selectedCategory + "'? Its recipes will be moved to Other.")) {
+        return;
+    }
+
+    const transaction = recipeDB.transaction(STORE_NAME, "readwrite");
+    const store = transaction.objectStore(STORE_NAME);
+
+    store.openCursor().onsuccess = function (event) {
+        const cursor = event.target.result;
+
+        if (!cursor) return;
+
+        const recipe = cursor.value;
+
+        if (recipe.category === selectedCategory) {
+            recipe.category = "Other";
+            cursor.update(recipe);
+        }
+
+        cursor.continue();
+    };
+
+    transaction.oncomplete = function () {
+
+        recipeCategories = recipeCategories.filter(
+            category => category !== selectedCategory
+        );
+
+        localStorage.setItem(
+            "littleBakerCategories",
+            JSON.stringify(recipeCategories)
+        );
+
+        selectedCategory = null;
+
+        populateCategorySelect();
+        renderCategoryIndex();
+        displayRecipes();
+
+        alert("Section deleted. Its recipes are now under Other.");
+    };
+});
+
 // RECIPE BOOK SECTION DIVIDERS
 
 let selectedCategory = null;

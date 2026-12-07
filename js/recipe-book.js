@@ -87,8 +87,6 @@ categorySelect.addEventListener("change", function () {
     recipeList.replaceChildren();
 });
 
-alert("Category index loaded");
-
 renderCategoryIndex();
 addCategoryButton.addEventListener("click", function () {
     const category = prompt("Enter a new section name:");
@@ -323,7 +321,8 @@ function displayRecipes() {
     store.openCursor().onsuccess = function (event) {
 
         const cursor = event.target.result;
-
+        
+        alert(cursor ? "Recipe found: " + cursor.value.name : "No recipes found");
         if (!cursor) return;
 
         const recipe = cursor.value;

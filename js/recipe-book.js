@@ -1,4 +1,4 @@
-alert("Recipe Book JS loaded");
+//alert("Recipe Book JS loaded");
 // MY RECIPE BOOK
 // Local recipe storage using IndexedDB
 const recipeList = document.getElementById("recipe-list");
@@ -48,8 +48,8 @@ dbRequest.onsuccess = function (event) {
     const request = store.count();
 
     request.onsuccess = function () {
-        alert("Recipes stored: " + request.result);
-        displayRecipes();
+     //   alert("Recipes stored: " + request.result);
+      //  displayRecipes();
     };
 };
 
@@ -153,7 +153,7 @@ cancelRecipeButton.addEventListener("click", function () {
 
 // SAVE RECIPE
 saveRecipeButton.addEventListener("click", function () {
-    alert("Save button clicked");
+    //alert("Save button clicked");
     alert(recipeDB ? "Database ready" : "Database NOT ready");
     if (!recipeDB) {
         alert("Recipe Book is still loading. Please try again.");

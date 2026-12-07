@@ -189,11 +189,21 @@ saveRecipeButton.addEventListener("click", function () {
     
     const store = transaction.objectStore(STORE_NAME);
     //alert("Object store accessed");
+
+    
+try {
     if (editingRecipeId) {
-    store.put(recipe);
+        store.put(recipe);
     } else {
-    store.add(recipe);
+        store.add(recipe);
     }
+    alert("Recipe command sent");
+} catch (error) {
+    alert("Save error: " + error.name + " - " + error.message);
+}
+
+
+    
     alert("Add/Update command sent");
     transaction.oncomplete = function () {
         alert("Recipe saved!");

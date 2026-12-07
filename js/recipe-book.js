@@ -182,7 +182,8 @@ function renderCategoryIndex() {
 
     folder.addEventListener("click", function () {
     selectedCategory = category;
-
+    const detail = document.getElementById("recipe-detail");
+    if (detail) detail.replaceChildren();
     document.querySelectorAll(".recipe-folder").forEach(tab => {
         tab.classList.remove("active");
     });

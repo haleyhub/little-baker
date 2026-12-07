@@ -327,12 +327,47 @@ section h2 {
 }
 
 .recipe-card {
-    padding: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
     background: white;
+    border: 1px solid #e8ddd0;
     border-radius: 10px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+}
+.recipe-card-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
+.recipe-thumbnail {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.recipe-card-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.recipe-card-details h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+}
+
+.recipe-card-details p {
+    margin: 0 0 5px;
+    font-size: 12px;
+}
+
+.recipe-card-details button {
+    padding: 5px 9px;
+    margin: 3px 4px 0 0;
+    font-size: 12px;
+}
 .recipe-thumbnail {
     width: 100%;
     height: 150px;

@@ -280,7 +280,9 @@ saveRecipeButton.addEventListener("click", function () {
     alert("Save error: " + error.name + " - " + error.message);
 }
 */
-
+transaction.onerror = function () {
+    alert("Save transaction failed: " + transaction.error);
+};
     
    // alert("Add/Update command sent");
     transaction.oncomplete = function () {

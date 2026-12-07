@@ -259,17 +259,12 @@ saveRecipeButton.addEventListener("click", function () {
     //alert("Object store accessed");
 
     
-/*try {
-    if (editingRecipeId) {
-        store.put(recipe);
-    } else {
-        store.add(recipe);
-    }
-    alert("Recipe command sent");
-} catch (error) {
-    alert("Save error: " + error.name + " - " + error.message);
+if (editingRecipeId) {
+    store.put(recipe);
+} else {
+    store.add(recipe);
+    alert("Add command issued");
 }
-*/
 transaction.onerror = function () {
     alert("Save transaction failed: " + transaction.error);
 };
@@ -309,12 +304,6 @@ function displayRecipes() {
 
     const transaction = recipeDB.transaction(STORE_NAME, "readonly");
     const store = transaction.objectStore(STORE_NAME);
-
-    if (editingRecipeId) {
-    store.put(recipe);
-    } else {
-    store.add(recipe);
-    }
 
     
     store.openCursor().onsuccess = function (event) {

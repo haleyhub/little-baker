@@ -766,3 +766,8 @@ html {
     vertical-align: middle;
     margin: 0 6px 10px 0;
 }
+.recipe-folder.active {
+    background-color: #5c4030;
+    color: #fffdf9;
+    border-color: #5c4030;
+}

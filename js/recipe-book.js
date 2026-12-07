@@ -161,7 +161,7 @@ saveRecipeButton.addEventListener("click", function () {
     }
 
     const name = document.getElementById("recipe-name").value.trim();
-
+    alert("Recipe name: " + name); 
     if (!name) {
         alert("Please enter a recipe name.");
         return;

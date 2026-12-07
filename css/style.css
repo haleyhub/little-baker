@@ -725,3 +725,9 @@ html {
     color: #fffdf9;
     border-color: #5c4030;
 }
+#add-category,
+#delete-category {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 6px 10px 0;
+}

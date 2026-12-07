@@ -87,6 +87,8 @@ categorySelect.addEventListener("change", function () {
     recipeList.replaceChildren();
 });
 
+alert("Category index loaded");
+
 renderCategoryIndex();
 addCategoryButton.addEventListener("click", function () {
     const category = prompt("Enter a new section name:");

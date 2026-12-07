@@ -136,6 +136,12 @@ deleteCategoryButton.addEventListener("click", function () {
 
         const recipe = cursor.value;
 
+     alert(JSON.stringify({
+     name: recipe.name,
+     category: recipe.category,
+     id: recipe.id
+     }));
+
         if (recipe.category === selectedCategory) {
             recipe.category = "Other";
             cursor.update(recipe);

@@ -133,7 +133,6 @@ deleteCategoryButton.addEventListener("click", function () {
     store.put(recipe);
 } else {
     store.add(recipe);
-    alert("Add command issued");
 }
 
 transaction.onerror = function () {

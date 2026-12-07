@@ -245,7 +245,7 @@ saveRecipeButton.addEventListener("click", function () {
         
         name: name,
         category: document.getElementById("recipe-category").value,
-        photos: photos.length ? photos : (editingRecipePhoto ? [editingRecipePhoto] : []),
+        photos: photos.length ? photos : (editingRecipePhoto || []),
         ingredients: document.getElementById("recipe-ingredients").value,
         method: document.getElementById("recipe-method").value,
         notes: document.getElementById("recipe-notes").value,

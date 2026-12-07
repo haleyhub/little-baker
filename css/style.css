@@ -720,3 +720,9 @@ section h2 {
 html {
     scroll-behavior: smooth;
 }
+
+.recipe-folder.active {
+    background: #75583f;
+    color: #fffdf9;
+    border-color: #75583f;
+}

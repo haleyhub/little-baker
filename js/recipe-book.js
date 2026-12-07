@@ -429,14 +429,15 @@ function showRecipe(recipe) {
     heading.textContent = recipe.name;
     detail.appendChild(heading);
 
-    if (recipe.photo) {
-        const image = document.createElement("img");
-        image.src = URL.createObjectURL(recipe.photo);
-        image.alt = recipe.name;
-        image.className = "recipe-detail-photo";
-        detail.appendChild(image);
-    }
+    const recipePhotos = recipe.photos || (recipe.photo ? [recipe.photo] : []);
 
+    recipePhotos.slice(0, 3).forEach(photo => {
+    const image = document.createElement("img");
+    image.src = URL.createObjectURL(photo);
+    image.alt = recipe.name;
+    image.className = "recipe-detail-photo";
+    detail.appendChild(image);
+});
     function addSection(title, content) {
         const heading = document.createElement("h3");
         heading.textContent = title;

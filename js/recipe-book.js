@@ -309,7 +309,7 @@ displayRecipes();
 // DISPLAY SAVED RECIPES
 
 function displayRecipes() {
-
+     alert("displayRecipes is running");
     if (!recipeDB) return;
 
     const list = document.getElementById("recipe-list");

@@ -226,8 +226,18 @@ saveRecipeButton.addEventListener("click", function () {
     }
 
     const cameraPhoto = document.getElementById("recipe-camera").files[0];
-    const galleryPhoto = document.getElementById("recipe-gallery").files[0];
-    const photo = cameraPhoto || galleryPhoto || editingRecipePhoto;
+    const galleryPhotos = Array.from(
+    document.getElementById("recipe-gallery").files
+    );
+
+    let photos = cameraPhoto
+    ? [cameraPhoto, ...galleryPhotos]
+    : galleryPhotos;
+
+    if (photos.length > 3) {
+    alert("Please select no more than 3 photos.");
+    return;
+    }
    //  alert("Photo selection passed");
     const recipe = {
         //id: editingRecipeId || undefined,

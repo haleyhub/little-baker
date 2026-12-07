@@ -152,7 +152,7 @@ cancelRecipeButton.addEventListener("click", function () {
 
 // SAVE RECIPE
 saveRecipeButton.addEventListener("click", function () {
-
+    alert("Save button clicked");
     if (!recipeDB) {
         alert("Recipe Book is still loading. Please try again.");
         return;

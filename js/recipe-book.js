@@ -217,6 +217,7 @@ document.getElementById("recipe-gallery").value = "";
 document.getElementById("recipe-ingredients").value = "";
 document.getElementById("recipe-method").value = "";
 document.getElementById("recipe-notes").value = "";
+      recipeForm.reset();
 editingRecipeId = null;
 editingRecipePhoto = null;
 

@@ -408,11 +408,11 @@ section h2 {
     background: #795548;
 }
 .recipe-folder.active {
-    background: #795548;
-    border-color: #5d4037;
+    background: #4e342e;
+    color: #fffdf9;
+    border-color: #4e342e;
     transform: translateY(-3px);
 }
-
 /* RECIPE BINDER PAGE */
 
 #recipe-book {
@@ -765,9 +765,4 @@ html {
     display: inline-block;
     vertical-align: middle;
     margin: 0 6px 10px 0;
-}
-.recipe-folder.active {
-    background-color: #5c4030;
-    color: #fffdf9;
-    border-color: #5c4030;
 }

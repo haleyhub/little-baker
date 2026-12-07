@@ -394,7 +394,7 @@ details.appendChild(deleteButton);
 function editRecipe(recipe) {
 
     editingRecipeId = recipe.id;
-    editingRecipePhoto = recipe.photo || null;
+    editingRecipePhoto = recipe.photos || (recipe.photo ? [recipe.photo] : []);
 
     document.getElementById("recipe-name").value = recipe.name;
     document.getElementById("recipe-category").value = recipe.category;

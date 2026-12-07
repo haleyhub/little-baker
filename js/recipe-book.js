@@ -42,7 +42,7 @@ dbRequest.onupgradeneeded = function (event) {
 };   */
 dbRequest.onsuccess = function (event) {
     recipeDB = event.target.result;
-    alert("About to save recipe");
+  //  alert("About to save recipe");
     const transaction = recipeDB.transaction(STORE_NAME, "readonly");
     const store = transaction.objectStore(STORE_NAME);
     const request = store.count();
@@ -161,7 +161,7 @@ saveRecipeButton.addEventListener("click", function () {
     }
 
     const name = document.getElementById("recipe-name").value.trim();
-    alert("Recipe name: " + name); 
+  //  alert("Recipe name: " + name); 
     if (!name) {
         alert("Please enter a recipe name.");
         return;
@@ -170,7 +170,7 @@ saveRecipeButton.addEventListener("click", function () {
     const cameraPhoto = document.getElementById("recipe-camera").files[0];
     const galleryPhoto = document.getElementById("recipe-gallery").files[0];
     const photo = cameraPhoto || galleryPhoto || editingRecipePhoto;
-alert("Photo selection passed");
+//  alert("Photo selection passed");
     const recipe = {
         id: editingRecipeId || undefined,
         name: name,
@@ -181,9 +181,12 @@ alert("Photo selection passed");
         notes: document.getElementById("recipe-notes").value,
         dateAdded: new Date().toISOString()
     };
-    alert("Recipe object created");
+   // alert("Recipe object created");
 
     const transaction = recipeDB.transaction(STORE_NAME, "readwrite");
+
+alert("Transaction started");
+    
     const store = transaction.objectStore(STORE_NAME);
 
     if (editingRecipeId) {

@@ -331,14 +331,15 @@ function displayRecipes() {
         const content = document.createElement("div");
         content.className = "recipe-card-content";
 
-        if (recipe.photo) {
-            const image = document.createElement("img");
-            image.src = URL.createObjectURL(recipe.photo);
-            image.alt = recipe.name;
-            image.className = "recipe-thumbnail";
-            content.appendChild(image);
-        }
+    const recipePhotos = recipe.photos || (recipe.photo ? [recipe.photo] : []);
 
+          recipePhotos.slice(0, 3).forEach(photo => {
+    const image = document.createElement("img");
+          image.src = URL.createObjectURL(photo);
+          image.alt = recipe.name;
+          image.className = "recipe-thumbnail";
+          content.appendChild(image);
+    });
         const details = document.createElement("div");
         details.className = "recipe-card-details";
 

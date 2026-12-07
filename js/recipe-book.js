@@ -172,7 +172,9 @@ saveRecipeButton.addEventListener("click", function () {
     const photo = cameraPhoto || galleryPhoto || editingRecipePhoto;
    //  alert("Photo selection passed");
     const recipe = {
-        id: editingRecipeId || undefined,
+        //id: editingRecipeId || undefined,
+        ...(editingRecipeId ? { id: editingRecipeId } : {}),
+        
         name: name,
         category: document.getElementById("recipe-category").value,
         photo: photo || null,

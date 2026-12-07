@@ -150,6 +150,10 @@ deleteCategoryButton.addEventListener("click", function () {
         cursor.continue();
     };
 
+transaction.onerror = function () {
+    alert("Save transaction failed: " + transaction.error);
+};
+    
     transaction.oncomplete = function () {
 
         recipeCategories = recipeCategories.filter(

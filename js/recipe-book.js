@@ -318,6 +318,13 @@ function displayRecipes() {
     const transaction = recipeDB.transaction(STORE_NAME, "readonly");
     const store = transaction.objectStore(STORE_NAME);
 
+    if (editingRecipeId) {
+    store.put(recipe);
+    } else {
+    store.add(recipe);
+    }
+
+    
     store.openCursor().onsuccess = function (event) {
 
         const cursor = event.target.result;

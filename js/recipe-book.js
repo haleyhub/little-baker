@@ -184,7 +184,9 @@ saveRecipeButton.addEventListener("click", function () {
         dateAdded: new Date().toISOString()
     };
    // alert("Recipe object created");
-
+    console.log(recipe);
+console.log("Recipe ID:", recipe.id);
+console.log("Photo:", recipe.photo);
     const transaction = recipeDB.transaction(STORE_NAME, "readwrite");
 
     //alert("Transaction started");

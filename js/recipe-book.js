@@ -42,7 +42,7 @@ dbRequest.onupgradeneeded = function (event) {
 };   */
 dbRequest.onsuccess = function (event) {
     recipeDB = event.target.result;
-
+    alert("About to save recipe");
     const transaction = recipeDB.transaction(STORE_NAME, "readonly");
     const store = transaction.objectStore(STORE_NAME);
     const request = store.count();

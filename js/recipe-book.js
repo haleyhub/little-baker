@@ -154,7 +154,7 @@ cancelRecipeButton.addEventListener("click", function () {
 // SAVE RECIPE
 saveRecipeButton.addEventListener("click", function () {
     //alert("Save button clicked");
-    alert(recipeDB ? "Database ready" : "Database NOT ready");
+    //alert(recipeDB ? "Database ready" : "Database NOT ready");
     if (!recipeDB) {
         alert("Recipe Book is still loading. Please try again.");
         return;

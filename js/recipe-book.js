@@ -64,6 +64,7 @@ const saveRecipeButton = document.getElementById("save-recipe");
 //alert(saveRecipeButton ? "Button found" : "Button NOT found");
 const cancelRecipeButton = document.getElementById("cancel-recipe");
 const addCategoryButton = document.getElementById("add-category");
+const deleteCategoryButton = document.getElementById("delete-category");
 const categorySelect = document.getElementById("recipe-category");
 
 function populateCategorySelect() {

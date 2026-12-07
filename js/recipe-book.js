@@ -245,7 +245,7 @@ saveRecipeButton.addEventListener("click", function () {
         
         name: name,
         category: document.getElementById("recipe-category").value,
-        photo: photo || null,
+        photos: photos.length ? photos : (editingRecipePhoto ? [editingRecipePhoto] : []),
         ingredients: document.getElementById("recipe-ingredients").value,
         method: document.getElementById("recipe-method").value,
         notes: document.getElementById("recipe-notes").value,
@@ -253,8 +253,8 @@ saveRecipeButton.addEventListener("click", function () {
     };
    // alert("Recipe object created");
     console.log(recipe);
-console.log("Recipe ID:", recipe.id);
-console.log("Photo:", recipe.photo);
+    console.log("Recipe ID:", recipe.id);
+    console.log("Photo:", recipe.photo);
     const transaction = recipeDB.transaction(STORE_NAME, "readwrite");
 
     //alert("Transaction started");
@@ -263,7 +263,7 @@ console.log("Photo:", recipe.photo);
     //alert("Object store accessed");
 
     
-try {
+/*try {
     if (editingRecipeId) {
         store.put(recipe);
     } else {
@@ -273,10 +273,10 @@ try {
 } catch (error) {
     alert("Save error: " + error.name + " - " + error.message);
 }
-
+*/
 
     
-    alert("Add/Update command sent");
+   // alert("Add/Update command sent");
     transaction.oncomplete = function () {
         alert("Recipe saved!");
         document.getElementById("recipe-name").value = "";

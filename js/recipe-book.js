@@ -161,7 +161,7 @@ saveRecipeButton.addEventListener("click", function () {
     }
 
     const name = document.getElementById("recipe-name").value.trim();
-  //  alert("Recipe name: " + name); 
+    //  alert("Recipe name: " + name); 
     if (!name) {
         alert("Please enter a recipe name.");
         return;
@@ -170,7 +170,7 @@ saveRecipeButton.addEventListener("click", function () {
     const cameraPhoto = document.getElementById("recipe-camera").files[0];
     const galleryPhoto = document.getElementById("recipe-gallery").files[0];
     const photo = cameraPhoto || galleryPhoto || editingRecipePhoto;
-//  alert("Photo selection passed");
+   //  alert("Photo selection passed");
     const recipe = {
         id: editingRecipeId || undefined,
         name: name,
@@ -185,10 +185,10 @@ saveRecipeButton.addEventListener("click", function () {
 
     const transaction = recipeDB.transaction(STORE_NAME, "readwrite");
 
-alert("Transaction started");
+    //alert("Transaction started");
     
     const store = transaction.objectStore(STORE_NAME);
-
+    alert("Object store accessed");
     if (editingRecipeId) {
     store.put(recipe);
     } else {

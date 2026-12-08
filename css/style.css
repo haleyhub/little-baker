@@ -760,3 +760,9 @@ html {
     vertical-align: middle;
     margin: 0 6px 10px 0;
 }
+.recipe-photo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}

@@ -263,13 +263,24 @@ saveRecipeButton.addEventListener("click", function () {
     const store = transaction.objectStore(STORE_NAME);
     //alert("Object store accessed");
 
+transaction.oncomplete = function () {
+    alert("Recipe saved!");
+
+    recipeForm.reset();
+
+    editingRecipeId = null;
+    editingRecipePhoto = null;
+
+    saveRecipeButton.textContent = "Save Recipe";
+    document.getElementById("cancel-edit").hidden = true;
+
+    recipeForm.hidden = true;
+
+    displayRecipes();
+};
+
+
     
-if (editingRecipeId) {
-    store.put(recipe);
-} else {
-    store.add(recipe);
-    alert("Add command issued");
-}
 transaction.onerror = function () {
     alert("Save transaction failed: " + transaction.error);
 };

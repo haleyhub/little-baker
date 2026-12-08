@@ -1,4 +1,4 @@
-alert("test 12345");
+alert("test 123456");
 // MY RECIPE BOOK
 // Local recipe storage using IndexedDB
 const recipeList = document.getElementById("recipe-list");
@@ -282,7 +282,13 @@ transaction.oncomplete = function () {
     alert("Recipe saved!");
 
     // Reset form fields
-    recipeForm.reset();
+  document.getElementById("recipe-name").value = "";
+document.getElementById("recipe-category").selectedIndex = 0;
+document.getElementById("recipe-camera").value = "";
+document.getElementById("recipe-gallery").value = "";
+document.getElementById("recipe-ingredients").value = "";
+document.getElementById("recipe-method").value = "";
+document.getElementById("recipe-notes").value = "";
 
     // Clear editing mode
     editingRecipeId = null;

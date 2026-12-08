@@ -281,16 +281,21 @@ if (editingRecipeId) {
 transaction.oncomplete = function () {
     alert("Recipe saved!");
 
+    // Reset form fields
     recipeForm.reset();
 
+    // Clear editing mode
     editingRecipeId = null;
     editingRecipePhoto = null;
 
+    // Reset buttons
     saveRecipeButton.textContent = "Save Recipe";
     document.getElementById("cancel-edit").hidden = true;
 
+    // Hide form
     recipeForm.hidden = true;
 
+    // Refresh recipe list
     displayRecipes();
 };
 

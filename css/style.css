@@ -368,12 +368,6 @@ section h2 {
     margin: 3px 4px 0 0;
     font-size: 12px;
 }
-.recipe-thumbnail {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 8px;
-}
 
 .recipe-detail-photo {
     width: 100%;

@@ -48,7 +48,7 @@ dbRequest.onsuccess = function (event) {
     const request = store.count();
 
     request.onsuccess = function () {
-        alert("Recipes stored: " + request.result);
+       // alert("Recipes stored: " + request.result);
         displayRecipes();
     };
 };

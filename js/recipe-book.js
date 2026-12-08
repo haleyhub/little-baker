@@ -129,14 +129,21 @@ deleteCategoryButton.addEventListener("click", function () {
     const transaction = recipeDB.transaction(STORE_NAME, "readwrite");
     const store = transaction.objectStore(STORE_NAME);
 
-   if (editingRecipeId) {
-    store.put(recipe);
-} else {
-    store.add(recipe);
-}
+   const store = transaction.objectStore(STORE_NAME);
 
-transaction.onerror = function () {
-    alert("Save transaction failed: " + transaction.error);
+store.openCursor().onsuccess = function (event) {
+    const cursor = event.target.result;
+
+    if (!cursor) return;
+
+    const recipe = cursor.value;
+
+    if (recipe.category === selectedCategory) {
+        recipe.category = "Other";
+        cursor.update(recipe);
+    }
+
+    cursor.continue();
 };
     
     transaction.oncomplete = function () {

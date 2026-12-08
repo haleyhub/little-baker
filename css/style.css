@@ -341,11 +341,12 @@ section h2 {
 }
 
 .recipe-thumbnail {
+    display: block;
     width: 65px;
     height: 65px;
     object-fit: cover;
     border-radius: 8px;
-    flex-shrink: 0;
+    margin-bottom: 8px;
 }
 
 .recipe-card-details {

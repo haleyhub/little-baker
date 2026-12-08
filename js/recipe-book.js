@@ -1,4 +1,4 @@
-alert("test 1234567");
+alert("test 12345678");
 // MY RECIPE BOOK
 // Local recipe storage using IndexedDB
 const recipeList = document.getElementById("recipe-list");

@@ -287,6 +287,9 @@ document.getElementById("recipe-notes").value = "";
 editingRecipeId = null;
 editingRecipePhoto = null;
 
+saveRecipeButton.textContent = "Save Recipe";
+document.getElementById("cancel-edit").hidden = true;        
+
 document.getElementById("cancel-edit").hidden = true;
 saveRecipeButton.textContent = "Save Recipe";
 recipeForm.hidden = true;

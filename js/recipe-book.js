@@ -1,4 +1,4 @@
-alert("test 123");
+//alert("test 123");
 // MY RECIPE BOOK
 // Local recipe storage using IndexedDB
 const recipeList = document.getElementById("recipe-list");
@@ -302,7 +302,7 @@ displayRecipes();
 // DISPLAY SAVED RECIPES
 
 function displayRecipes() {
-     alert("displayRecipes is running");
+    // alert("displayRecipes is running");
     if (!recipeDB) return;
 
     const list = document.getElementById("recipe-list");
@@ -316,7 +316,7 @@ function displayRecipes() {
 
         const cursor = event.target.result;
         
-        alert(cursor ? "Recipe found: " + cursor.value.name : "No recipes found");
+        // alert(cursor ? "Recipe found: " + cursor.value.name : "No recipes found");
         if (!cursor) return;
 
         const recipe = cursor.value;

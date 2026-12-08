@@ -109,6 +109,7 @@ addCategoryButton.addEventListener("click", function () {
     );
 
     populateCategorySelect();
+    renderCategoryIndex();
 });
 
 deleteCategoryButton.addEventListener("click", function () {

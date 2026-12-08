@@ -1,4 +1,4 @@
-alert("test 123456");
+alert("test 1234567");
 // MY RECIPE BOOK
 // Local recipe storage using IndexedDB
 const recipeList = document.getElementById("recipe-list");
@@ -278,17 +278,18 @@ if (editingRecipeId) {
     store.add(recipe);
 }
 
-transaction.oncomplete = function () {
-    alert("Recipe saved!");
 
-    // Reset form fields
-  document.getElementById("recipe-name").value = "";
-document.getElementById("recipe-category").selectedIndex = 0;
-document.getElementById("recipe-camera").value = "";
-document.getElementById("recipe-gallery").value = "";
-document.getElementById("recipe-ingredients").value = "";
-document.getElementById("recipe-method").value = "";
-document.getElementById("recipe-notes").value = "";
+transaction.oncomplete = function () {
+    alert(editingRecipeId ? "Recipe updated!" : "Recipe saved!");
+
+    // Clear all fields
+    document.getElementById("recipe-name").value = "";
+    document.getElementById("recipe-category").selectedIndex = 0;
+    document.getElementById("recipe-camera").value = "";
+    document.getElementById("recipe-gallery").value = "";
+    document.getElementById("recipe-ingredients").value = "";
+    document.getElementById("recipe-method").value = "";
+    document.getElementById("recipe-notes").value = "";
 
     // Clear editing mode
     editingRecipeId = null;
@@ -305,6 +306,9 @@ document.getElementById("recipe-notes").value = "";
     displayRecipes();
 };
 
+
+
+    
 transaction.onerror = function () {
     alert("Could not save the recipe: " + transaction.error);
 };

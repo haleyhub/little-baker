@@ -352,13 +352,22 @@ function displayRecipes() {
 
     const recipePhotos = recipe.photos || (recipe.photo ? [recipe.photo] : []);
 
-          recipePhotos.slice(0, 3).forEach(photo => {
-    const image = document.createElement("img");
+    const photoContainer = document.createElement("div");
+    photoContainer.className = "recipe-photo-container";
+        
+        recipePhotos.slice(0, 3).forEach(photo => {
+        const image = document.createElement("img");
           image.src = URL.createObjectURL(photo);
           image.alt = recipe.name;
           image.className = "recipe-thumbnail";
-          content.appendChild(image);
+          photoContainer.appendChild(image);
+          
     });
+
+        content.appendChild(photoContainer);
+
+
+        
         const details = document.createElement("div");
         details.className = "recipe-card-details";
 

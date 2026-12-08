@@ -203,14 +203,7 @@ renderCategoryIndex();
 
 // SHOW FORM
 addRecipeButton.addEventListener("click", function () {
-    editingRecipeId = null;
-    editingRecipePhoto = null;
-
-    recipeForm.reset();
     recipeForm.hidden = false;
-
-    saveRecipeButton.textContent = "Save Recipe";
-    document.getElementById("cancel-edit").hidden = true;
 });
 // CANCEL FORM
 cancelRecipeButton.addEventListener("click", function () {

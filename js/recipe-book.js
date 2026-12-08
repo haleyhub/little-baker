@@ -59,6 +59,7 @@ dbRequest.onerror = function () {
 
 // ELEMENTS
 const addRecipeButton = document.getElementById("add-recipe");
+console.log("Add button:", addRecipeButton);
 const recipeForm = document.getElementById("recipe-form");
 const saveRecipeButton = document.getElementById("save-recipe");
 //alert(saveRecipeButton ? "Button found" : "Button NOT found");

@@ -130,8 +130,6 @@ deleteCategoryButton.addEventListener("click", function () {
     const transaction = recipeDB.transaction(STORE_NAME, "readwrite");
     const store = transaction.objectStore(STORE_NAME);
 
-   const store = transaction.objectStore(STORE_NAME);
-
 store.openCursor().onsuccess = function (event) {
     const cursor = event.target.result;
 

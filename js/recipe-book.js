@@ -260,8 +260,15 @@ saveRecipeButton.addEventListener("click", function () {
 
     //alert("Transaction started");
     
-    const store = transaction.objectStore(STORE_NAME);
-    //alert("Object store accessed");
+
+const store = transaction.objectStore(STORE_NAME);
+
+// Save new recipe or update existing recipe
+if (editingRecipeId) {
+    store.put(recipe);
+} else {
+    store.add(recipe);
+}
 
 transaction.oncomplete = function () {
     alert("Recipe saved!");
@@ -279,40 +286,14 @@ transaction.oncomplete = function () {
     displayRecipes();
 };
 
-
-    
 transaction.onerror = function () {
-    alert("Save transaction failed: " + transaction.error);
+    alert("Could not save the recipe: " + transaction.error);
 };
-    
-   // alert("Add/Update command sent");
-    transaction.oncomplete = function () {
-        alert("Recipe saved!");
-        document.getElementById("recipe-name").value = "";
-document.getElementById("recipe-camera").value = "";
-document.getElementById("recipe-gallery").value = "";
-document.getElementById("recipe-ingredients").value = "";
-document.getElementById("recipe-method").value = "";
-document.getElementById("recipe-notes").value = "";
-      recipeForm.reset();
-editingRecipeId = null;
-editingRecipePhoto = null;
-
-saveRecipeButton.textContent = "Save Recipe";
-document.getElementById("cancel-edit").hidden = true;
-
-document.getElementById("cancel-edit").hidden = true;
-saveRecipeButton.textContent = "Save Recipe";
-document.getElementById("cancel-edit").hidden = true;
-recipeForm.hidden = true;
-displayRecipes();
-    };
-
-    transaction.onerror = function () {
-        alert("Could not save the recipe.");
-    };
 });
 
+
+
+    
 // DISPLAY SAVED RECIPES
 
 function displayRecipes() {

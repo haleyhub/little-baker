@@ -769,7 +769,7 @@ html {
 #recipe-detail {
     position: relative;
 }
-
+/*
 .annotation-tools {
     position: sticky;
     z-index: 3;
@@ -778,7 +778,21 @@ html {
     gap: 6px;
     margin-bottom: 10px;
 }
-
+*/
+.annotation-tools {
+    position: fixed;
+    top: 65px;
+    left: 8px;
+    right: 8px;
+    z-index: 9999;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px;
+    background: #f8f3eb;
+    border: 1px solid #e8ddd0;
+    border-radius: 8px;
+}
 .recipe-annotation-canvas {
     position: absolute;
     left: 0;

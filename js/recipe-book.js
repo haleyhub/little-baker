@@ -453,6 +453,25 @@ function showRecipe(recipe) {
 
     detail.replaceChildren();
 
+// ANNOTATION CONTROLS
+const annotationTools = document.createElement("div");
+annotationTools.className = "annotation-tools";
+
+const drawButton = document.createElement("button");
+drawButton.textContent = "Draw";
+
+const clearButton = document.createElement("button");
+clearButton.textContent = "Clear";
+
+annotationTools.appendChild(drawButton);
+annotationTools.appendChild(clearButton);
+
+detail.appendChild(annotationTools);
+
+//END  ANNOTATION CONTROLS
+
+    
+    
     const heading = document.createElement("h2");
     heading.textContent = recipe.name;
     detail.appendChild(heading);

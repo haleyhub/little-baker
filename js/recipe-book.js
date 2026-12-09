@@ -1,4 +1,4 @@
-alert("test c");
+alert("test d");
 // MY RECIPE BOOK
 // Local recipe storage using IndexedDB
 const recipeList = document.getElementById("recipe-list");
@@ -455,6 +455,7 @@ function showRecipe(recipe) {
 
 // ANNOTATION CONTROLS
 const annotationTools = document.createElement("div");
+
 annotationTools.className = "annotation-tools";
 
 const drawButton = document.createElement("button");

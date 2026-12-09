@@ -544,6 +544,19 @@ let lastY = 0;
     addSection("Method", recipe.method);
     addSection("My Notes", recipe.notes);
 
+
+    detail.appendChild(drawingCanvas);
+    const canvasTop = annotationTools.offsetHeight + 10;
+    const canvasHeight = detail.scrollHeight - canvasTop;
+
+    drawingCanvas.style.top = canvasTop + "px";
+    drawingCanvas.style.width = detail.clientWidth + "px";
+    drawingCanvas.style.height = canvasHeight + "px";
+
+    drawingCanvas.width = detail.clientWidth;
+    drawingCanvas.height = canvasHeight;
+
+    
    const closeButton = document.createElement("button");
     
     const closeButton = document.createElement("button");

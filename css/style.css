@@ -779,23 +779,34 @@ html {
     margin-bottom: 10px;
 }
 */
-.annotation-tools {
-    position: fixed;
-    top: 65px;
-    left: 8px;
-    right: 8px;
-    z-index: 9999;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 8px;
-    background: #f8f3eb;
-    border: 1px solid #e8ddd0;
-    border-radius: 8px;
-}
+
 .recipe-annotation-canvas {
     position: absolute;
     left: 0;
     z-index: 2;
     pointer-events: none;
+}
+#recipe-detail button {
+    font-size: 11px;
+    padding: 3px 7px;
+    margin: 2px;
+    background: transparent;
+    border: 1px solid #a58a70;
+    color: #75583f;
+    white-space: nowrap;
+}
+
+#annotation-tools {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 3px;
+    background: transparent;
+    padding: 2px;
+    width: 100%;
+    overflow-x: auto;
+}
+
+#annotation-tools button {
+    flex: 0 0 auto;
 }

@@ -431,10 +431,19 @@ if ("serviceWorker" in navigator) {
    <button id="delete-category">Delete Section</button>
    <div id="recipe-list"></div>
 </section>  
-
-   <script>
+<script>
+const testScript = document.createElement("script");
+testScript.src = "js/recipe-book.js?v=7";
+testScript.onload = () => alert("External JS loaded!");
+testScript.onerror = () => alert("External JS FAILED!");
+document.body.appendChild(testScript);
+</script>
+  <!-- <script>
 document.getElementById("recipe-book").style.border = "5px solid red";
 </script> 
+    -->
+
+    
 </body>
 </html>
 

@@ -1,4 +1,4 @@
-alert("test a");
+alert("test b");
 // MY RECIPE BOOK
 // Local recipe storage using IndexedDB
 const recipeList = document.getElementById("recipe-list");

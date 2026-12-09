@@ -796,7 +796,7 @@ html {
     white-space: nowrap;
 }
 
-#annotation-tools {
+.annotation-tools {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
@@ -807,6 +807,6 @@ html {
     overflow-x: auto;
 }
 
-#annotation-tools button {
+.annotation-tools button {
     flex: 0 0 auto;
 }

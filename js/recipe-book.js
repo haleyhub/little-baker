@@ -496,6 +496,11 @@ annotationTools.appendChild(eraserButton);
 annotationTools.appendChild(penSize);
 
 detail.appendChild(annotationTools);
+
+
+    const saveDrawingButton = document.createElement("button");
+saveDrawingButton.textContent = "Save Annotations";
+annotationTools.appendChild(saveDrawingButton);
 //END  ANNOTATION CONTROLS
     
     // DRAWING LAYER
@@ -504,6 +509,49 @@ drawingCanvas.className = "recipe-annotation-canvas";
 detail.appendChild(drawingCanvas);
 
     const ctx = drawingCanvas.getContext("2d");
+
+    saveDrawingButton.addEventListener("click", function () {
+
+    const annotation = drawingCanvas.toDataURL("image/png");
+
+    const transaction = recipeDB.transaction(STORE_NAME, "readwrite");
+    const store = transaction.objectStore(STORE_NAME);
+
+    const request = store.get(recipe.id);
+
+    request.onsuccess = function () {
+        const savedRecipe = request.result;
+
+        if (!savedRecipe) {
+            alert("Recipe not found.");
+            return;
+        }
+
+        savedRecipe.annotation = annotation;
+
+        store.put(savedRecipe);
+    };
+
+    transaction.oncomplete = function () {
+        alert("Annotations saved!");
+    };
+
+    transaction.onerror = function () {
+        alert("Could not save annotations.");
+    };
+
+});
+
+    let savedAnnotation = recipe.annotation || null;
+    if (savedAnnotation) {
+    const savedImage = new Image();
+
+    savedImage.onload = function () {
+        ctx.drawImage(savedImage, 0, 0);
+    };
+
+    savedImage.src = savedAnnotation;
+    }
 
 let isDrawing = false;
 let isDrawMode = false;

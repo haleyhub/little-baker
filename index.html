@@ -378,10 +378,17 @@ if ("serviceWorker" in navigator) {
 
 <script src="js/scaler.js" defer></script>
 
-<script src="js/recipe-book.js?v=6" defer></script>
+<script>
+fetch("js/recipe-book.js?v=6")
+.then(response => response.text())
+.then(code => console.log(code.substring(0, 100)));
+</script>
+<script>
+
+<!--<script src="js/recipe-book.js?v=6" defer></script>-->
 <!--<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script> 
 <script src="js/scaler.js" defer></script>   
-<script src="js/recipe-book.js?v=5" defer></script>
+<script src="js/recipe-book.js?v=5" defer></script>-->
     <!--- MY RECIPE BOOK -->
 
 <section id="recipe-book">

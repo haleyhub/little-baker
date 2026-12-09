@@ -511,7 +511,15 @@ let isErasing = false;
 let lastX = 0;
 let lastY = 0;
 
+// TOGGLE DRAW MODE
+drawButton.addEventListener("click", function () {
+    isDrawMode = !isDrawMode;
 
+    drawingCanvas.style.pointerEvents = isDrawMode ? "auto" : "none";
+    drawingCanvas.style.touchAction = isDrawMode ? "none" : "auto";
+
+    drawButton.textContent = isDrawMode ? "Stop Drawing" : "Draw";
+});
 
     
     

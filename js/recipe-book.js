@@ -465,10 +465,53 @@ clearButton.textContent = "Clear";
 
 annotationTools.appendChild(drawButton);
 annotationTools.appendChild(clearButton);
+ const penColor = document.createElement("select");
+
+["Black", "Red", "Blue", "Green"].forEach(color => {
+    const option = document.createElement("option");
+    option.value = color.toLowerCase();
+    option.textContent = color;
+    penColor.appendChild(option);
+});
+
+annotationTools.appendChild(penColor);
+
+     const eraserButton = document.createElement("button");
+     eraserButton.textContent = "Eraser";
+annotationTools.appendChild(eraserButton);
+
+     const penSize = document.createElement("select");
+
+[
+    { value: 2, label: "Fine" },
+    { value: 4, label: "Medium" },
+    { value: 7, label: "Thick" }
+].forEach(size => {
+    const option = document.createElement("option");
+    option.value = size.value;
+    option.textContent = size.label;
+    penSize.appendChild(option);
+});
+
+annotationTools.appendChild(penSize);
 
 detail.appendChild(annotationTools);
-
 //END  ANNOTATION CONTROLS
+    
+    // DRAWING LAYER
+const drawingCanvas = document.createElement("canvas");
+drawingCanvas.className = "recipe-annotation-canvas";
+detail.appendChild(drawingCanvas);
+
+    const ctx = drawingCanvas.getContext("2d");
+
+let isDrawing = false;
+let isDrawMode = false;
+let isErasing = false;
+let lastX = 0;
+let lastY = 0;
+
+
 
     
     

@@ -544,6 +544,8 @@ let lastY = 0;
     addSection("Method", recipe.method);
     addSection("My Notes", recipe.notes);
 
+   const closeButton = document.createElement("button");
+    
     const closeButton = document.createElement("button");
     closeButton.textContent = "Back to Recipe Book";
     closeButton.addEventListener("click", function () {

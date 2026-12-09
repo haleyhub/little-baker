@@ -804,13 +804,18 @@ html {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
-    gap: 3px;
+    gap: 2px;
     background: transparent;
-    padding: 2px;
+    padding: 2px 0;
     width: 100%;
-    overflow-x: auto;
+    overflow: visible;
 }
 
 .annotation-tools button {
-    flex: 0 0 auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 9px;
+    padding: 3px 2px;
+    margin: 0;
+    white-space: nowrap;
 }

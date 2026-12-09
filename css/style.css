@@ -771,7 +771,7 @@ html {
 }
 
 .annotation-tools {
-    position: relative;
+    position: sticky;
     z-index: 3;
     display: flex;
     flex-wrap: wrap;

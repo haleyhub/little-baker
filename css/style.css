@@ -797,6 +797,9 @@ html {
 }
 
 .annotation-tools {
+    position: sticky;
+    top: 0;
+    z-index: 100;
     display: flex;
     flex-wrap: nowrap;
     align-items: center;

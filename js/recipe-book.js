@@ -635,8 +635,7 @@ drawButton.addEventListener("click", function () {
     drawingCanvas.height = canvasHeight;
 
     
-   const closeButton = document.createElement("button");
-    
+   
     const closeButton = document.createElement("button");
     closeButton.textContent = "Back to Recipe Book";
     closeButton.addEventListener("click", function () {

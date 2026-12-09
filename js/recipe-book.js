@@ -495,12 +495,15 @@ annotationTools.appendChild(eraserButton);
 
 annotationTools.appendChild(penSize);
 
-detail.appendChild(annotationTools);
+
 
 
     const saveDrawingButton = document.createElement("button");
 saveDrawingButton.textContent = "Save Annotations";
 annotationTools.appendChild(saveDrawingButton);
+
+detail.appendChild(annotationTools);
+    
 //END  ANNOTATION CONTROLS
     
     // DRAWING LAYER

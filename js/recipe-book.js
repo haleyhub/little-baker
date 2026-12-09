@@ -1,4 +1,4 @@
-alert("test 123456789");
+alert("test a");
 // MY RECIPE BOOK
 // Local recipe storage using IndexedDB
 const recipeList = document.getElementById("recipe-list");
@@ -511,7 +511,77 @@ let isErasing = false;
 let lastX = 0;
 let lastY = 0;
 
-// TOGGLE DRAW MODE
+    // DRAWING EVENTS
+drawingCanvas.addEventListener("pointerdown", function (event) {
+    if (!isDrawMode) return;
+
+    isDrawing = true;
+
+    const rect = drawingCanvas.getBoundingClientRect();
+    lastX = event.clientX - rect.left;
+    lastY = event.clientY - rect.top;
+
+    drawingCanvas.setPointerCapture(event.pointerId);
+
+    ctx.beginPath();
+    ctx.moveTo(lastX, lastY);
+});
+
+drawingCanvas.addEventListener("pointermove", function (event) {
+    if (!isDrawing) return;
+
+    const rect = drawingCanvas.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    ctx.strokeStyle = penColor.value;
+    ctx.lineWidth = Number(penSize.value);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    ctx.globalCompositeOperation = isErasing
+        ? "destination-out"
+        : "source-over";
+
+    ctx.lineTo(x, y);
+    ctx.stroke();
+
+    lastX = x;
+    lastY = y;
+});
+
+drawingCanvas.addEventListener("pointerup", function () {
+    isDrawing = false;
+});
+
+drawingCanvas.addEventListener("pointercancel", function () {
+    isDrawing = false;
+});
+
+// ERASER MODE
+eraserButton.addEventListener("click", function () {
+    isErasing = !isErasing;
+    isDrawMode = true;
+
+    drawingCanvas.style.pointerEvents = "auto";
+    drawingCanvas.style.touchAction = "none";
+
+    drawButton.textContent = "Stop Drawing";
+    eraserButton.textContent = isErasing ? "Pen" : "Eraser";
+});
+
+// CLEAR ALL DRAWINGS
+clearButton.addEventListener("click", function () {
+    if (!confirm("Clear all annotations on this recipe?")) return;
+
+    ctx.clearRect(
+        0,
+        0,
+        drawingCanvas.width,
+        drawingCanvas.height
+    );
+});
+    // TOGGLE DRAW MODE
 drawButton.addEventListener("click", function () {
     isDrawMode = !isDrawMode;
 

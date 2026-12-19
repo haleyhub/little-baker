@@ -390,11 +390,28 @@ const store = transaction.objectStore(STORE_NAME);
 
 // Save new recipe or update existing recipe
 if (editingRecipeId) {
-    store.put(recipe);
+
+    const request = store.get(editingRecipeId);
+
+    request.onsuccess = function () {
+
+        const existing = request.result || {};
+
+        store.put({
+            ...existing,
+            ...recipe,
+
+            photos: photos.length
+                ? photos
+                : (existing.photos || editingRecipePhoto || []),
+
+            annotation: existing.annotation || recipe.annotation
+        });
+    };
+
 } else {
     store.add(recipe);
 }
-
 
 transaction.oncomplete = function () {
     alert(editingRecipeId ? "Recipe updated!" : "Recipe saved!");

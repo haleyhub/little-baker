@@ -676,16 +676,35 @@ drawButton.addEventListener("click", function () {
 
 
     detail.appendChild(drawingCanvas);
+
+// SIZE DRAWING CANVAS
+requestAnimationFrame(function () {
+
     const canvasTop = annotationTools.offsetHeight + 10;
+
     const canvasHeight = detail.scrollHeight - canvasTop;
 
+    const canvasWidth = detail.clientWidth;
+
     drawingCanvas.style.top = canvasTop + "px";
-    drawingCanvas.style.width = detail.clientWidth + "px";
+    drawingCanvas.style.width = canvasWidth + "px";
     drawingCanvas.style.height = canvasHeight + "px";
 
-    drawingCanvas.width = detail.clientWidth;
+    drawingCanvas.width = canvasWidth;
     drawingCanvas.height = canvasHeight;
 
+    // RESTORE SAVED ANNOTATIONS
+    if (savedAnnotation) {
+        const savedImage = new Image();
+
+        savedImage.onload = function () {
+            ctx.drawImage(savedImage, 0, 0);
+        };
+
+        savedImage.src = savedAnnotation;
+    }
+
+});
     
    
     const closeButton = document.createElement("button");

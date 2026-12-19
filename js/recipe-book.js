@@ -1,4 +1,4 @@
-alert("test e");
+//alert("test e");
 // MY RECIPE BOOK
 // Local recipe storage using IndexedDB
 const recipeList = document.getElementById("recipe-list");
@@ -701,50 +701,89 @@ drawButton.addEventListener("click", function () {
 
 // EXPORT RECIPE BOOK
 
+
 document.getElementById("export-recipes").addEventListener("click", async function () {
 
-    const transaction = recipeDB.transaction(STORE_NAME, "readonly");
-    const request = transaction.objectStore(STORE_NAME).getAll();
+    function photoToDataURL(photo) {
+        if (!photo) return Promise.resolve(null);
 
-    request.onsuccess = async function () {
+        // Already converted
+        if (typeof photo === "string") {
+            return Promise.resolve(photo);
+        }
 
-        const recipes = await Promise.all(
-            request.result.map(async recipe => {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(reader.error);
+            reader.readAsDataURL(photo);
+        });
+    }
 
-                let photo = null;
+    try {
+        const transaction = recipeDB.transaction(STORE_NAME, "readonly");
+        const request = transaction.objectStore(STORE_NAME).getAll();
 
-                if (recipe.photo) {
-                    photo = await new Promise(resolve => {
-                        const reader = new FileReader();
-                        reader.onload = () => resolve(reader.result);
-                        reader.readAsDataURL(recipe.photo);
-                    });
-                }
+        request.onsuccess = async function () {
 
-                return { ...recipe, photo };
-            })
-        );
+            try {
+                const recipes = await Promise.all(
+                    request.result.map(async recipe => {
 
-        const backup = {
-            categories: recipeCategories,
-            recipes: recipes
+                        const photoFiles = Array.isArray(recipe.photos)
+                            ? recipe.photos
+                            : (recipe.photo ? [recipe.photo] : []);
+
+                        const photos = await Promise.all(
+                            photoFiles.map(photoToDataURL)
+                        );
+
+                        return {
+                            ...recipe,
+                            photos: photos,
+                            photo: recipe.photo
+                                ? await photoToDataURL(recipe.photo)
+                                : null
+                        };
+                    })
+                );
+
+                const backup = {
+                    categories: recipeCategories,
+                    recipes: recipes,
+                    backupDate: new Date().toISOString()
+                };
+
+                const blob = new Blob(
+                    [JSON.stringify(backup)],
+                    { type: "application/json" }
+                );
+
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+
+                link.href = url;
+                link.download = "Recipes-Backup.json";
+                link.click();
+
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+                alert("Recipe backup exported successfully!");
+
+            } catch (error) {
+                alert("Backup failed: " + error.message);
+            }
         };
 
-        const blob = new Blob(
-            [JSON.stringify(backup)],
-            { type: "application/json" }
-        );
+        request.onerror = function () {
+            alert("Could not read recipes for backup.");
+        };
 
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-
-        link.href = url;
-        link.download = "my-little-baker-recipes.json";
-        link.click();
-
-        URL.revokeObjectURL(url);
-    };
+    } catch (error) {
+        alert("Backup failed: " + error.message);
+    }
 });
+
 // IMPORT RECIPE BOOK
 
 const importButton = document.getElementById("import-recipes");

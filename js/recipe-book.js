@@ -950,6 +950,8 @@ document.getElementById("export-recipes").addEventListener("click", async functi
 
 // IMPORT RECIPE BOOK
 
+const importButton = document.getElementById("import-recipes");
+const importFile = document.getElementById("import-file");
 
 importButton.addEventListener("click", function () {
     importFile.click();

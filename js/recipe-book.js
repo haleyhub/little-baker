@@ -544,19 +544,12 @@ detail.appendChild(drawingCanvas);
         alert("Could not save annotations.");
     };
 
-});
+})
 
-    let savedAnnotation = recipe.annotation || null;
-    if (savedAnnotation) {
-    const savedImage = new Image();
+    
+let savedAnnotation = recipe.annotation || null;
 
-    savedImage.onload = function () {
-        ctx.drawImage(savedImage, 0, 0);
-    };
-
-    savedImage.src = savedAnnotation;
-    }
-
+    
 let isDrawing = false;
 let isDrawMode = false;
 let isErasing = false;

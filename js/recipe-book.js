@@ -312,7 +312,7 @@ cancelRecipeButton.addEventListener("click", function () {
     recipeForm.hidden = true;
 });
 // SAVE RECIPE
-saveRecipeButton.addEventListener("click", function () {
+saveRecipeButton.addEventListener("click", async function () {
     //alert("Save button clicked");
     //alert(recipeDB ? "Database ready" : "Database NOT ready");
     if (!recipeDB) {
@@ -326,6 +326,30 @@ saveRecipeButton.addEventListener("click", function () {
         alert("Please enter a recipe name.");
         return;
     }
+
+    // SELECT BACKUP FILE ON FIRST SAVE
+if (!backupFileHandle) {
+
+    if (!window.showSaveFilePicker) {
+        alert("Automatic file backup is not supported by this browser.");
+    } else {
+        try {
+            backupFileHandle = await window.showSaveFilePicker({
+                suggestedName: "LittleBakerBackup.json",
+                types: [{
+                    description: "JSON Backup",
+                    accept: {
+                        "application/json": [".json"]
+                    }
+                }]
+            });
+        } catch (error) {
+            if (error.name !== "AbortError") {
+                alert("Could not select backup file: " + error.message);
+            }
+        }
+    }
+}
 
     const cameraPhoto = document.getElementById("recipe-camera").files[0];
     const galleryPhotos = Array.from(

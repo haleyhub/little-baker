@@ -950,8 +950,6 @@ document.getElementById("export-recipes").addEventListener("click", async functi
 
 // IMPORT RECIPE BOOK
 
-const importButton = document.getElementById("import-recipes");
-const importFile = document.getElementById("import-file");
 
 importButton.addEventListener("click", function () {
     importFile.click();
@@ -970,6 +968,22 @@ importFile.addEventListener("change", async function () {
             throw new Error("Invalid backup file");
         }
 
+        // Convert Base64 data URL back to Blob
+        function dataURLToBlob(dataURL) {
+            if (!dataURL) return null;
+
+            const parts = dataURL.split(",");
+            const mime = parts[0].match(/:(.*?);/)[1];
+            const binary = atob(parts[1]);
+            const bytes = new Uint8Array(binary.length);
+
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+
+            return new Blob([bytes], { type: mime });
+        }
+
         const transaction = recipeDB.transaction(
             STORE_NAME,
             "readwrite"
@@ -977,31 +991,37 @@ importFile.addEventListener("change", async function () {
 
         const store = transaction.objectStore(STORE_NAME);
 
-        backup.recipes.forEach(recipe => {
+        for (const originalRecipe of backup.recipes) {
 
-            if (recipe.photo) {
-                const parts = recipe.photo.split(",");
-                const mime = parts[0].match(/:(.*?);/)[1];
-                const binary = atob(parts[1]);
-                const bytes = new Uint8Array(binary.length);
+            const recipe = { ...originalRecipe };
 
-                for (let i = 0; i < binary.length; i++) {
-                    bytes[i] = binary.charCodeAt(i);
-                }
+            // Remove old ID so IndexedDB assigns a new one
+            delete recipe.id;
 
-                recipe.photo = new Blob([bytes], { type: mime });
+            // Restore gallery photos
+            if (Array.isArray(recipe.photos)) {
+                recipe.photos = recipe.photos.map(photo =>
+                    dataURLToBlob(photo)
+                ).filter(Boolean);
             } else {
-                recipe.photo = null;
+                recipe.photos = [];
             }
 
-            delete recipe.id;
+            // Restore legacy single photo
+            recipe.photo = recipe.photo
+                ? dataURLToBlob(recipe.photo)
+                : null;
+
             store.add(recipe);
-        });
+        }
 
         transaction.oncomplete = function () {
 
             recipeCategories = [
-                ...new Set([...recipeCategories, ...backup.categories])
+                ...new Set([
+                    ...recipeCategories,
+                    ...backup.categories
+                ])
             ];
 
             localStorage.setItem(
@@ -1013,17 +1033,22 @@ importFile.addEventListener("change", async function () {
             displayRecipes();
 
             alert("Recipe Book restored successfully!");
+
             importFile.value = "";
         };
 
         transaction.onerror = function () {
             alert("Could not restore the backup.");
+            importFile.value = "";
         };
 
     } catch (error) {
+        console.error("Import error:", error);
         alert("This is not a valid Recipe Book backup.");
+        importFile.value = "";
     }
 });
+
 // REQUEST PERSISTENT LOCAL STORAGE
 
 document.getElementById("cancel-edit").addEventListener("click", function () {

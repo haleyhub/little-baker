@@ -14,6 +14,99 @@ const DEFAULT_CATEGORIES = [
     "Other"
 ];
 
+
+// AUTOMATIC JSON BACKUP
+
+let backupFileHandle = null;
+
+function photoToDataURL(photo) {
+    if (!photo) return Promise.resolve(null);
+
+    if (typeof photo === "string") {
+        return Promise.resolve(photo);
+    }
+
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+
+        reader.readAsDataURL(photo);
+    });
+}
+
+async function createRecipeBackup() {
+
+    return new Promise((resolve, reject) => {
+
+        const transaction = recipeDB.transaction(
+            STORE_NAME, "readonly"
+        );
+
+        const request = transaction
+            .objectStore(STORE_NAME)
+            .getAll();
+
+        request.onsuccess = async function () {
+
+            try {
+                const recipes = await Promise.all(
+                    request.result.map(async recipe => {
+
+                        const photoFiles = Array.isArray(recipe.photos)
+                            ? recipe.photos
+                            : (recipe.photo ? [recipe.photo] : []);
+
+                        const photos = await Promise.all(
+                            photoFiles.map(photoToDataURL)
+                        );
+
+                        return {
+                            ...recipe,
+                            photos: photos,
+                            photo: recipe.photo
+                                ? await photoToDataURL(recipe.photo)
+                                : null
+                        };
+                    })
+                );
+
+                resolve({
+                    categories: recipeCategories,
+                    recipes: recipes,
+                    backupDate: new Date().toISOString()
+                });
+
+            } catch (error) {
+                reject(error);
+            }
+        };
+
+        request.onerror = () => reject(request.error);
+    });
+}
+
+async function writeAutomaticBackup() {
+
+    if (!backupFileHandle) return false;
+
+    const backup = await createRecipeBackup();
+
+    const blob = new Blob(
+        [JSON.stringify(backup, null, 2)],
+        { type: "application/json" }
+    );
+
+    const writable = await backupFileHandle.createWritable();
+
+    await writable.write(blob);
+    await writable.close();
+
+    return true;
+}
+
+
 let recipeCategories = JSON.parse(
     localStorage.getItem("littleBakerCategories")
 ) || [...DEFAULT_CATEGORIES];

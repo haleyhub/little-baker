@@ -413,8 +413,20 @@ if (editingRecipeId) {
     store.add(recipe);
 }
 
-transaction.oncomplete = function () {
-    alert(editingRecipeId ? "Recipe updated!" : "Recipe saved!");
+transaction.oncomplete = async function () {
+
+    try {
+        if (backupFileHandle) {
+            await writeAutomaticBackup();
+
+            alert("Recipe saved and automatic backup updated!");
+        } else {
+            alert("Recipe saved, but automatic backup is not set up yet.");
+        }
+
+    } catch (error) {
+        alert("Recipe saved, but backup failed: " + error.message);
+    }
 
     // Clear all fields
     document.getElementById("recipe-name").value = "";

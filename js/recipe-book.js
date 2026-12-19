@@ -327,7 +327,7 @@ saveRecipeButton.addEventListener("click", async function () {
         return;
     }
 
-
+alert("Backup handle selected: " + !!backupFileHandle);
 
     const cameraPhoto = document.getElementById("recipe-camera").files[0];
     const galleryPhotos = Array.from(

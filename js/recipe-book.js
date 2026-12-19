@@ -902,12 +902,18 @@ document.getElementById("export-recipes").addEventListener("click", async functi
                             photoFiles.map(photoToDataURL)
                         );
 
-                        return {
+              /*          return {
                             ...recipe,
                             photos: photos,
                             photo: recipe.photo
                                 ? await photoToDataURL(recipe.photo)
                                 : null
+                        };     */
+
+                          return {
+                          ...recipe,
+                          photos: photos,
+                          photo: null
                         };
                     })
                 );
